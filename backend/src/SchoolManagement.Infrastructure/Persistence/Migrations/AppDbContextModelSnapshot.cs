@@ -1277,6 +1277,71 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("Student", (string)null);
             });
 
+        modelBuilder.Entity("SchoolManagement.Domain.Entities.StudentAttendance", b =>
+            {
+                b.Property<string>("Id")
+                    .HasColumnType("text");
+
+                b.Property<string>("ClassId")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<DateTime>("CreatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<DateOnly>("Date")
+                    .HasColumnType("date");
+
+                b.Property<DateTime?>("MarkedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<string>("MarkedByUserId")
+                    .HasColumnType("text");
+
+                b.Property<string>("Note")
+                    .HasMaxLength(200)
+                    .HasColumnType("character varying(200)");
+
+                b.Property<string>("SchoolId")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<string>("SectionId")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<string>("Status")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<string>("StudentId")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<DateTime>("UpdatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.HasKey("Id")
+                    .HasName("PK_Attendance_StudentAttendance");
+
+                b.HasIndex("ClassId");
+
+                b.HasIndex("MarkedByUserId");
+
+                b.HasIndex("SectionId");
+
+                b.HasIndex("StudentId");
+
+                b.HasIndex("SchoolId", "StudentId", "Date")
+                    .IsUnique()
+                    .HasDatabaseName("UX_StudentAttendance_School_Student_Date");
+
+                b.HasIndex("SchoolId", "ClassId", "SectionId", "Date")
+                    .HasDatabaseName("IX_StudentAttendance_School_Class_Section_Date");
+
+                b.ToTable("StudentAttendance", "attendance");
+            });
+
         modelBuilder.Entity("SchoolManagement.Domain.Entities.Subject", b =>
             {
                 b.Property<string>("Id")
@@ -1973,6 +2038,44 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("Campus");
 
                 b.Navigation("Section");
+            });
+
+        modelBuilder.Entity("SchoolManagement.Domain.Entities.StudentAttendance", b =>
+            {
+                b.HasOne("SchoolManagement.Domain.Entities.Class", "Class")
+                    .WithMany()
+                    .HasForeignKey("ClassId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("SchoolManagement.Infrastructure.Identity.ApplicationUser", null)
+                    .WithMany()
+                    .HasForeignKey("MarkedByUserId")
+                    .OnDelete(DeleteBehavior.SetNull);
+
+                b.HasOne("SchoolManagement.Domain.Entities.School", null)
+                    .WithMany()
+                    .HasForeignKey("SchoolId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("SchoolManagement.Domain.Entities.Section", "Section")
+                    .WithMany()
+                    .HasForeignKey("SectionId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("SchoolManagement.Domain.Entities.Student", "Student")
+                    .WithMany()
+                    .HasForeignKey("StudentId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Class");
+
+                b.Navigation("Section");
+
+                b.Navigation("Student");
             });
 
         modelBuilder.Entity("SchoolManagement.Domain.Entities.Subject", b =>

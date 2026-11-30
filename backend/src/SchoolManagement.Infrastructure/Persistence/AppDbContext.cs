@@ -37,6 +37,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : Ident
     public DbSet<Domain.Entities.Fees.Payment> FeePayments => Set<Domain.Entities.Fees.Payment>();
     public DbSet<Domain.Entities.Fees.PaymentAllocation> PaymentAllocations => Set<Domain.Entities.Fees.PaymentAllocation>();
     public DbSet<Domain.Entities.Fees.FeeCounter> FeeCounters => Set<Domain.Entities.Fees.FeeCounter>();
+    public DbSet<StudentAttendance> StudentAttendances => Set<StudentAttendance>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

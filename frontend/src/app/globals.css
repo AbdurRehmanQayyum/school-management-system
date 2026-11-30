@@ -1,0 +1,105 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  --background: #f7f9fc;
+  --foreground: #15223c;
+  --card: #ffffff;
+  --card-foreground: #15223c;
+  --popover: #ffffff;
+  --popover-foreground: #15223c;
+  --primary: #315fca;
+  --primary-foreground: #ffffff;
+  --secondary: #eef3fc;
+  --secondary-foreground: #2c5099;
+  --muted: #eef2f7;
+  --muted-foreground: #60708a;
+  --accent: #edf3ff;
+  --accent-foreground: #284fba;
+  --destructive: #b63844;
+  --border: #e2e8f1;
+  --input: #dbe3ef;
+  --ring: #315fca;
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-size: 1rem;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  input,
+  select,
+  textarea {
+    font-size: 1rem;
+  }
+  ::selection {
+    background: #dce8ff;
+  }
+}
+
+.auth-pattern {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    #ffffff16 1px,
+    transparent 0
+  );
+  background-size: 28px 28px;
+}
+.page-enter {
+  animation: enter 180ms ease-out both;
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

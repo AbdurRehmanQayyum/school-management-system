@@ -1,0 +1,61 @@
+using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
+using SchoolManagement.Domain.Entities;
+using SchoolManagement.Infrastructure.Identity;
+
+namespace SchoolManagement.Infrastructure.Persistence;
+
+public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityDbContext<ApplicationUser, IdentityRole<string>, string>(options)
+{
+    public DbSet<School> Schools => Set<School>();
+    public DbSet<Campus> Campuses => Set<Campus>();
+    public DbSet<AcademicSession> AcademicSessions => Set<AcademicSession>();
+    public DbSet<Class> Classes => Set<Class>();
+    public DbSet<Section> Sections => Set<Section>();
+    public DbSet<Subject> Subjects => Set<Subject>();
+    public DbSet<Student> Students => Set<Student>();
+    public DbSet<Teacher> Teachers => Set<Teacher>();
+    public DbSet<TeacherAssignment> TeacherAssignments => Set<TeacherAssignment>();
+    public DbSet<FeeHead> FeeHeads => Set<FeeHead>();
+    public DbSet<FeeChallan> FeeChallans => Set<FeeChallan>();
+    public DbSet<FeeChallanItem> FeeChallanItems => Set<FeeChallanItem>();
+    public DbSet<Payment> Payments => Set<Payment>();
+    public DbSet<AttendanceSheet> AttendanceSheets => Set<AttendanceSheet>();
+    public DbSet<Attendance> Attendances => Set<Attendance>();
+    public DbSet<ExamType> ExamTypes => Set<ExamType>();
+    public DbSet<Exam> Exams => Set<Exam>();
+    public DbSet<MarksEntry> MarksEntrys => Set<MarksEntry>();
+    public DbSet<SalaryPayment> SalaryPayments => Set<SalaryPayment>();
+    public DbSet<Expense> Expenses => Set<Expense>();
+    public DbSet<Homework> Homeworks => Set<Homework>();
+    public DbSet<Notification> Notifications => Set<Notification>();
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
+    }
+
+    // Audit through EF metadata so Domain needs no persistence-specific interface.
+    private void ApplyAuditTimestamps()
+    {
+        var now = DateTime.UtcNow;
+        foreach (var entry in ChangeTracker.Entries().Where(x => x.State is EntityState.Added or EntityState.Modified))
+        {
+            if (entry.State == EntityState.Added && entry.Metadata.FindProperty("CreatedAt") is not null) entry.Property("CreatedAt").CurrentValue = now;
+            if (entry.Metadata.FindProperty("UpdatedAt") is not null) entry.Property("UpdatedAt").CurrentValue = now;
+            if (entry.State == EntityState.Modified && entry.Metadata.FindProperty("CreatedAt") is not null) entry.Property("CreatedAt").IsModified = false;
+        }
+    }
+    public override int SaveChanges(bool acceptAllChangesOnSuccess)
+    {
+        ApplyAuditTimestamps();
+        return base.SaveChanges(acceptAllChangesOnSuccess);
+    }
+    public override Task<int> SaveChangesAsync(bool acceptAllChangesOnSuccess, CancellationToken cancellationToken = default)
+    {
+        ApplyAuditTimestamps();
+        return base.SaveChangesAsync(acceptAllChangesOnSuccess, cancellationToken);
+    }
+}

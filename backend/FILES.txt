@@ -1,0 +1,200 @@
+SchoolManagement backend ? Identity + JWT
+|-- docs/
+|   `-- identity-migration.md
+|-- scripts/
+|   |-- verify-api.mjs
+|   |-- verify-production.mjs
+|   `-- verify-schema.sql
+|-- src/
+|   |-- SchoolManagement.Api/
+|   |   |-- Controllers/
+|   |   |   |-- AuthController.cs
+|   |   |   |-- CampusesController.cs
+|   |   |   |-- ClassesController.cs
+|   |   |   |-- SectionsController.cs
+|   |   |   |-- SettingsController.cs
+|   |   |   |-- StudentsController.cs
+|   |   |   `-- SubjectsController.cs
+|   |   |-- Middleware/
+|   |   |   `-- GlobalExceptionHandlerMiddleware.cs
+|   |   |-- Properties/
+|   |   |   `-- launchSettings.json
+|   |   |-- Validation/
+|   |   |   |-- CreateCampusRequestValidator.cs
+|   |   |   |-- CreateClassRequestValidator.cs
+|   |   |   |-- CreateSectionRequestValidator.cs
+|   |   |   |-- CreateStudentRequestValidator.cs
+|   |   |   |-- CreateSubjectRequestValidator.cs
+|   |   |   |-- LoginRequestValidator.cs
+|   |   |   |-- SetupPrincipalValidator.cs
+|   |   |   |-- SetupRequestValidator.cs
+|   |   |   |-- SetupSchoolValidator.cs
+|   |   |   |-- SetupSessionValidator.cs
+|   |   |   |-- UpdateClassRequestValidator.cs
+|   |   |   |-- UpdateSectionRequestValidator.cs
+|   |   |   |-- UpdateSettingsRequestValidator.cs
+|   |   |   |-- UpdateStudentRequestValidator.cs
+|   |   |   |-- UpdateSubjectRequestValidator.cs
+|   |   |   `-- ValidationFilter.cs
+|   |   |-- appsettings.Development.example.json
+|   |   |-- appsettings.Development.json
+|   |   |-- appsettings.json
+|   |   |-- packages.lock.json
+|   |   |-- Program.cs
+|   |   `-- SchoolManagement.Api.csproj
+|   |-- SchoolManagement.Application/
+|   |   |-- DTOs/
+|   |   |   |-- Auth/
+|   |   |   |   |-- AuthDtos.cs
+|   |   |   |   |-- CurrentUserDto.cs
+|   |   |   |   `-- JwtUser.cs
+|   |   |   |-- Campuses/
+|   |   |   |   `-- CampusesDtos.cs
+|   |   |   |-- Classes/
+|   |   |   |   `-- ClassesDtos.cs
+|   |   |   |-- Sections/
+|   |   |   |   `-- SectionsDtos.cs
+|   |   |   |-- Settings/
+|   |   |   |   `-- SettingsDtos.cs
+|   |   |   |-- Setup/
+|   |   |   |   `-- SetupDtos.cs
+|   |   |   |-- Students/
+|   |   |   |   `-- StudentsDtos.cs
+|   |   |   |-- Subjects/
+|   |   |   |   `-- SubjectsDtos.cs
+|   |   |   `-- PagedResult.cs
+|   |   |-- Interfaces/
+|   |   |   |-- Authentication/
+|   |   |   |   `-- IJwtTokenGenerator.cs
+|   |   |   |-- Identity/
+|   |   |   |   `-- ICurrentUserService.cs
+|   |   |   |-- Repositories/
+|   |   |   |   |-- ICampusRepository.cs
+|   |   |   |   |-- IClassRepository.cs
+|   |   |   |   |-- ISchoolRepository.cs
+|   |   |   |   |-- ISectionRepository.cs
+|   |   |   |   |-- ISessionRepository.cs
+|   |   |   |   |-- IStudentRepository.cs
+|   |   |   |   `-- ISubjectRepository.cs
+|   |   |   `-- Services/
+|   |   |       |-- IAuthService.cs
+|   |   |       |-- ICampusService.cs
+|   |   |       |-- IClassService.cs
+|   |   |       |-- ISectionService.cs
+|   |   |       |-- ISessionService.cs
+|   |   |       |-- ISettingsService.cs
+|   |   |       |-- ISetupService.cs
+|   |   |       |-- IStudentService.cs
+|   |   |       `-- ISubjectService.cs
+|   |   |-- Services/
+|   |   |   |-- CampusService.cs
+|   |   |   |-- ClassService.cs
+|   |   |   |-- ResponseMapping.cs
+|   |   |   |-- SectionService.cs
+|   |   |   |-- SessionService.cs
+|   |   |   |-- SettingsService.cs
+|   |   |   |-- StudentService.cs
+|   |   |   `-- SubjectService.cs
+|   |   |-- packages.lock.json
+|   |   `-- SchoolManagement.Application.csproj
+|   |-- SchoolManagement.Domain/
+|   |   |-- Entities/
+|   |   |   |-- AcademicSession.cs
+|   |   |   |-- Attendance.cs
+|   |   |   |-- AttendanceSheet.cs
+|   |   |   |-- Campus.cs
+|   |   |   |-- Class.cs
+|   |   |   |-- Exam.cs
+|   |   |   |-- ExamType.cs
+|   |   |   |-- Expense.cs
+|   |   |   |-- FeeChallan.cs
+|   |   |   |-- FeeChallanItem.cs
+|   |   |   |-- FeeHead.cs
+|   |   |   |-- Homework.cs
+|   |   |   |-- MarksEntry.cs
+|   |   |   |-- Notification.cs
+|   |   |   |-- Payment.cs
+|   |   |   |-- SalaryPayment.cs
+|   |   |   |-- School.cs
+|   |   |   |-- Section.cs
+|   |   |   |-- Student.cs
+|   |   |   |-- Subject.cs
+|   |   |   |-- Teacher.cs
+|   |   |   `-- TeacherAssignment.cs
+|   |   |-- Enums/
+|   |   |   |-- AttendanceStatus.cs
+|   |   |   |-- ChallanStatus.cs
+|   |   |   |-- FeeFrequency.cs
+|   |   |   |-- PaymentMethod.cs
+|   |   |   |-- Role.cs
+|   |   |   |-- SheetStatus.cs
+|   |   |   |-- StudentStatus.cs
+|   |   |   `-- TeacherStatus.cs
+|   |   |-- Exceptions/
+|   |   |   |-- ConflictException.cs
+|   |   |   |-- DomainException.cs
+|   |   |   |-- ForbiddenException.cs
+|   |   |   |-- NotFoundException.cs
+|   |   |   `-- ValidationException.cs
+|   |   |-- packages.lock.json
+|   |   `-- SchoolManagement.Domain.csproj
+|   `-- SchoolManagement.Infrastructure/
+|       |-- Authentication/
+|       |   |-- CurrentUserService.cs
+|       |   `-- JwtTokenGenerator.cs
+|       |-- Identity/
+|       |   |-- ApplicationUser.cs
+|       |   |-- AuthService.cs
+|       |   |-- IdentityResultExtensions.cs
+|       |   |-- IdentityRoleSeeder.cs
+|       |   |-- SchoolUserValidator.cs
+|       |   `-- SetupService.cs
+|       |-- Persistence/
+|       |   |-- Configurations/
+|       |   |   |-- AcademicSessionConfiguration.cs
+|       |   |   |-- ApplicationUserConfiguration.cs
+|       |   |   |-- AttendanceConfiguration.cs
+|       |   |   |-- AttendanceSheetConfiguration.cs
+|       |   |   |-- CampusConfiguration.cs
+|       |   |   |-- ClassConfiguration.cs
+|       |   |   |-- ExamConfiguration.cs
+|       |   |   |-- ExamTypeConfiguration.cs
+|       |   |   |-- ExpenseConfiguration.cs
+|       |   |   |-- FeeChallanConfiguration.cs
+|       |   |   |-- FeeChallanItemConfiguration.cs
+|       |   |   |-- FeeHeadConfiguration.cs
+|       |   |   |-- HomeworkConfiguration.cs
+|       |   |   |-- MarksEntryConfiguration.cs
+|       |   |   |-- NotificationConfiguration.cs
+|       |   |   |-- PaymentConfiguration.cs
+|       |   |   |-- SalaryPaymentConfiguration.cs
+|       |   |   |-- SchoolConfiguration.cs
+|       |   |   |-- SectionConfiguration.cs
+|       |   |   |-- StudentConfiguration.cs
+|       |   |   |-- SubjectConfiguration.cs
+|       |   |   |-- TeacherAssignmentConfiguration.cs
+|       |   |   `-- TeacherConfiguration.cs
+|       |   |-- Migrations/
+|       |   |   |-- 20261124143015_Initial.cs
+|       |   |   |-- 20261124143015_Initial.Designer.cs
+|       |   |   `-- AppDbContextModelSnapshot.cs
+|       |   |-- Repositories/
+|       |   |   |-- CampusRepository.cs
+|       |   |   |-- ClassRepository.cs
+|       |   |   |-- SchoolRepository.cs
+|       |   |   |-- SectionRepository.cs
+|       |   |   |-- SessionRepository.cs
+|       |   |   |-- StudentRepository.cs
+|       |   |   `-- SubjectRepository.cs
+|       |   |-- AppDbContext.cs
+|       |   `-- DemoSeeder.cs
+|       |-- DependencyInjection.cs
+|       |-- packages.lock.json
+|       `-- SchoolManagement.Infrastructure.csproj
+|-- .editorconfig
+|-- .gitignore
+|-- Directory.Build.props
+|-- dotnet-tools.json
+|-- global.json
+|-- README.md
+`-- SchoolManagement.sln

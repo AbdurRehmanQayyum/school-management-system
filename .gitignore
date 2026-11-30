@@ -1,0 +1,22 @@
+# === Backend (.NET) ===
+bin/
+obj/
+*.user
+*.suo
+.vs/
+appsettings.Development.json
+appsettings.Local.json
+*.dbmdl
+
+# === Frontend (Node) ===
+node_modules/
+.next/
+out/
+.env.local
+.env.*.local
+
+# === OS / editor ===
+.DS_Store
+Thumbs.db
+*.swp
+.idea/

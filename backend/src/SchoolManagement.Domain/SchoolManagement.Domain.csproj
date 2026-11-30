@@ -1,0 +1,7 @@
+<!-- Domain depends on nothing; pure C# domain. -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+
+
+  </ItemGroup>
+</Project>

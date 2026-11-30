@@ -1,0 +1,160 @@
+SchoolDesk frontend
+|-- scripts/
+|   `-- verify-http.mjs
+|-- src/
+|   |-- app/
+|   |   |-- (auth)/
+|   |   |   |-- login/
+|   |   |   |   `-- page.tsx
+|   |   |   |-- signup/
+|   |   |   |   `-- page.tsx
+|   |   |   `-- layout.tsx
+|   |   |-- (dashboard)/
+|   |   |   |-- dashboard/
+|   |   |   |   |-- attendance/
+|   |   |   |   |   `-- page.tsx
+|   |   |   |   |-- classes/
+|   |   |   |   |   `-- page.tsx
+|   |   |   |   |-- exams/
+|   |   |   |   |   `-- page.tsx
+|   |   |   |   |-- fees/
+|   |   |   |   |   `-- page.tsx
+|   |   |   |   |-- finance/
+|   |   |   |   |   `-- page.tsx
+|   |   |   |   |-- homework/
+|   |   |   |   |   `-- page.tsx
+|   |   |   |   |-- settings/
+|   |   |   |   |   `-- page.tsx
+|   |   |   |   |-- students/
+|   |   |   |   |   |-- [id]/
+|   |   |   |   |   |   `-- page.tsx
+|   |   |   |   |   `-- page.tsx
+|   |   |   |   |-- subjects/
+|   |   |   |   |   `-- page.tsx
+|   |   |   |   |-- teachers/
+|   |   |   |   |   `-- page.tsx
+|   |   |   |   `-- page.tsx
+|   |   |   |-- error.tsx
+|   |   |   |-- layout.tsx
+|   |   |   `-- loading.tsx
+|   |   |-- api/
+|   |   |   |-- active-campus/
+|   |   |   |   `-- route.ts
+|   |   |   |-- auth/
+|   |   |   |   `-- [...nextauth]/
+|   |   |   |       `-- route.ts
+|   |   |   |-- backend/
+|   |   |   |   `-- [...path]/
+|   |   |   |       `-- route.ts
+|   |   |   |-- setup/
+|   |   |   |   `-- route.ts
+|   |   |   |-- upload/
+|   |   |   |   `-- route.ts
+|   |   |   `-- uploads/
+|   |   |       `-- [id]/
+|   |   |           `-- route.ts
+|   |   |-- error.tsx
+|   |   |-- globals.css
+|   |   |-- icon.svg
+|   |   |-- layout.tsx
+|   |   |-- not-found.tsx
+|   |   `-- page.tsx
+|   |-- components/
+|   |   |-- features/
+|   |   |   |-- auth/
+|   |   |   |   |-- LoginForm.tsx
+|   |   |   |   `-- SignupForm.tsx
+|   |   |   |-- classes/
+|   |   |   |   |-- ClassForm.tsx
+|   |   |   |   |-- ClassTable.tsx
+|   |   |   |   `-- SectionsManager.tsx
+|   |   |   |-- overview/
+|   |   |   |   `-- Overview.tsx
+|   |   |   |-- settings/
+|   |   |   |   `-- SchoolSettingsForm.tsx
+|   |   |   |-- students/
+|   |   |   |   |-- StudentFilters.tsx
+|   |   |   |   |-- StudentForm.tsx
+|   |   |   |   |-- StudentProfile.tsx
+|   |   |   |   |-- StudentProfileCard.tsx
+|   |   |   |   |-- StudentTable.tsx
+|   |   |   |   `-- StudentTabs.tsx
+|   |   |   `-- subjects/
+|   |   |       |-- SubjectForm.tsx
+|   |   |       `-- SubjectTable.tsx
+|   |   |-- layout/
+|   |   |   |-- AppShell.tsx
+|   |   |   |-- CampusSwitcher.tsx
+|   |   |   |-- SessionBadge.tsx
+|   |   |   |-- Sidebar.tsx
+|   |   |   |-- Topbar.tsx
+|   |   |   `-- UserMenu.tsx
+|   |   |-- shared/
+|   |   |   |-- ComingSoon.tsx
+|   |   |   |-- ConfirmDialog.tsx
+|   |   |   |-- DataTable.tsx
+|   |   |   |-- EmptyState.tsx
+|   |   |   |-- ErrorState.tsx
+|   |   |   |-- FormField.tsx
+|   |   |   |-- LoadingSkeleton.tsx
+|   |   |   |-- PageHeader.tsx
+|   |   |   |-- SelectField.tsx
+|   |   |   `-- SubmitButton.tsx
+|   |   |-- ui/
+|   |   |   |-- alert-dialog.tsx
+|   |   |   |-- avatar.tsx
+|   |   |   |-- badge.tsx
+|   |   |   |-- button.tsx
+|   |   |   |-- card.tsx
+|   |   |   |-- dialog.tsx
+|   |   |   |-- dropdown-menu.tsx
+|   |   |   |-- input.tsx
+|   |   |   |-- label.tsx
+|   |   |   |-- radio-group.tsx
+|   |   |   |-- select.tsx
+|   |   |   |-- separator.tsx
+|   |   |   |-- sheet.tsx
+|   |   |   |-- skeleton.tsx
+|   |   |   |-- sonner.tsx
+|   |   |   |-- table.tsx
+|   |   |   |-- tabs.tsx
+|   |   |   `-- textarea.tsx
+|   |   `-- providers.tsx
+|   |-- hooks/
+|   |   |-- use-campuses.ts
+|   |   |-- use-classes.ts
+|   |   |-- use-sections.ts
+|   |   |-- use-students.ts
+|   |   |-- use-subjects.ts
+|   |   `-- use-toast.ts
+|   |-- lib/
+|   |   |-- api-browser.ts
+|   |   |-- api-client.ts
+|   |   |-- api-error.ts
+|   |   |-- auth.ts
+|   |   |-- campus-context.tsx
+|   |   |-- queries.ts
+|   |   |-- request.ts
+|   |   |-- school-data.ts
+|   |   |-- utils.ts
+|   |   `-- validation.ts
+|   |-- types/
+|   |   |-- api.ts
+|   |   |-- domain.ts
+|   |   `-- next-auth.d.ts
+|   `-- proxy.ts
+|-- tests/
+|   `-- foundation.spec.ts
+|-- .env.example
+|-- .env.local
+|-- .gitignore
+|-- AGENTS.md
+|-- components.json
+|-- next-env.d.ts
+|-- next.config.ts
+|-- package-lock.json
+|-- package.json
+|-- playwright.config.ts
+|-- postcss.config.mjs
+|-- README.md
+`-- tsconfig.json

@@ -539,6 +539,339 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("FeeHead", (string)null);
             });
 
+        modelBuilder.Entity("SchoolManagement.Domain.Entities.Fees.FeeBill", b =>
+            {
+                b.Property<string>("Id")
+                    .HasColumnType("text");
+
+                b.Property<string>("BillNo")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<DateTime>("CreatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<decimal>("DiscountAmount")
+                    .HasPrecision(18, 2)
+                    .HasColumnType("numeric(18,2)");
+
+                b.Property<DateOnly>("DueDate")
+                    .HasColumnType("date");
+
+                b.Property<string>("Frequency")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<decimal>("GrossAmount")
+                    .HasPrecision(18, 2)
+                    .HasColumnType("numeric(18,2)");
+
+                b.Property<int>("Month")
+                    .HasColumnType("integer");
+
+                b.Property<decimal>("NetAmount")
+                    .HasPrecision(18, 2)
+                    .HasColumnType("numeric(18,2)");
+
+                b.Property<decimal>("PaidAmount")
+                    .HasPrecision(18, 2)
+                    .HasColumnType("numeric(18,2)");
+
+                b.Property<string>("SchoolId")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<string>("Status")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<string>("StudentId")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<DateTime>("UpdatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<int>("Year")
+                    .HasColumnType("integer");
+
+                b.HasKey("Id")
+                    .HasName("PK_Fees_FeeBill");
+
+                b.HasIndex("SchoolId");
+
+                b.HasIndex("StudentId");
+
+                b.HasIndex("SchoolId", "BillNo")
+                    .IsUnique();
+
+                b.HasIndex("SchoolId", "StudentId")
+                    .IsUnique()
+                    .HasDatabaseName("UX_FeeBill_OneTimeStudent")
+                    .HasFilter("\"Frequency\" = 'ONE_TIME'");
+
+                b.HasIndex("SchoolId", "DueDate", "Status");
+
+                b.HasIndex("SchoolId", "StudentId", "Year", "Month")
+                    .IsUnique()
+                    .HasFilter("\"Frequency\" = 'MONTHLY'");
+
+                b.ToTable("FeeBill", "fees");
+            });
+
+        modelBuilder.Entity("SchoolManagement.Domain.Entities.Fees.FeeBillItem", b =>
+            {
+                b.Property<string>("Id")
+                    .HasColumnType("text");
+
+                b.Property<decimal>("Amount")
+                    .HasPrecision(18, 2)
+                    .HasColumnType("numeric(18,2)");
+
+                b.Property<string>("BillId")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<decimal>("DiscountAmount")
+                    .HasPrecision(18, 2)
+                    .HasColumnType("numeric(18,2)");
+
+                b.Property<string>("FeeHeadId")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<string>("HeadCode")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<string>("HeadName")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<decimal>("NetAmount")
+                    .HasPrecision(18, 2)
+                    .HasColumnType("numeric(18,2)");
+
+                b.HasKey("Id")
+                    .HasName("PK_Fees_FeeBillItem");
+
+                b.HasIndex("BillId");
+
+                b.HasIndex("FeeHeadId");
+
+                b.ToTable("FeeBillItem", "fees");
+            });
+
+        modelBuilder.Entity("SchoolManagement.Domain.Entities.Fees.FeeCounter", b =>
+            {
+                b.Property<string>("Id")
+                    .HasColumnType("text");
+
+                b.Property<string>("CounterType")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<int>("CurrentValue")
+                    .HasColumnType("integer");
+
+                b.Property<string>("SchoolId")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.HasKey("Id")
+                    .HasName("PK_Fees_FeeCounter");
+
+                b.HasIndex("SchoolId");
+
+                b.HasIndex("SchoolId", "CounterType")
+                    .IsUnique()
+                    .HasDatabaseName("UX_FeeCounter_School_Type");
+
+                b.ToTable("FeeCounter", "fees");
+            });
+
+        modelBuilder.Entity("SchoolManagement.Domain.Entities.Fees.FeeHead", b =>
+            {
+                b.Property<string>("Id")
+                    .HasColumnType("text");
+
+                b.Property<decimal>("Amount")
+                    .HasPrecision(18, 2)
+                    .HasColumnType("numeric(18,2)");
+
+                b.Property<string>("ClassId")
+                    .HasColumnType("text");
+
+                b.Property<string>("Code")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<DateTime>("CreatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<string>("Frequency")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<bool>("IsActive")
+                    .HasColumnType("boolean");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<string>("SchoolId")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<DateTime>("UpdatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.HasKey("Id")
+                    .HasName("PK_Fees_FeeHead");
+
+                b.HasIndex("ClassId");
+
+                b.HasIndex("SchoolId");
+
+                b.HasIndex("SchoolId", "Code")
+                    .IsUnique();
+
+                b.ToTable("FeeHead", "fees");
+            });
+
+        modelBuilder.Entity("SchoolManagement.Domain.Entities.Fees.Payment", b =>
+            {
+                b.Property<string>("Id")
+                    .HasColumnType("text");
+
+                b.Property<decimal>("Amount")
+                    .HasPrecision(18, 2)
+                    .HasColumnType("numeric(18,2)");
+
+                b.Property<DateTime>("CreatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<string>("Method")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<string>("Note")
+                    .HasColumnType("text");
+
+                b.Property<DateTime>("PaidAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<string>("ReceiptNo")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<string>("ReceivedByUserId")
+                    .HasColumnType("text");
+
+                b.Property<string>("SchoolId")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<string>("StudentId")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<DateTime>("UpdatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.HasKey("Id")
+                    .HasName("PK_Fees_Payment");
+
+                b.HasIndex("ReceivedByUserId");
+
+                b.HasIndex("SchoolId");
+
+                b.HasIndex("StudentId");
+
+                b.HasIndex("SchoolId", "PaidAt");
+
+                b.HasIndex("SchoolId", "ReceiptNo")
+                    .IsUnique();
+
+                b.ToTable("Payment", "fees");
+            });
+
+        modelBuilder.Entity("SchoolManagement.Domain.Entities.Fees.PaymentAllocation", b =>
+            {
+                b.Property<string>("Id")
+                    .HasColumnType("text");
+
+                b.Property<decimal>("Amount")
+                    .HasPrecision(18, 2)
+                    .HasColumnType("numeric(18,2)");
+
+                b.Property<string>("BillId")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<string>("PaymentId")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.HasKey("Id")
+                    .HasName("PK_Fees_PaymentAllocation");
+
+                b.HasIndex("BillId");
+
+                b.HasIndex("PaymentId", "BillId")
+                    .IsUnique();
+
+                b.ToTable("PaymentAllocation", "fees");
+            });
+
+        modelBuilder.Entity("SchoolManagement.Domain.Entities.Fees.StudentFeePlan", b =>
+            {
+                b.Property<string>("Id")
+                    .HasColumnType("text");
+
+                b.Property<DateTime>("CreatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<string>("DiscountReason")
+                    .HasColumnType("text");
+
+                b.Property<string>("DiscountType")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<decimal>("DiscountValue")
+                    .HasPrecision(18, 2)
+                    .HasColumnType("numeric(18,2)");
+
+                b.Property<string>("FeeHeadId")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<string>("SchoolId")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<string>("StudentId")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<DateTime>("UpdatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.HasKey("Id")
+                    .HasName("PK_Fees_StudentFeePlan");
+
+                b.HasIndex("FeeHeadId");
+
+                b.HasIndex("SchoolId");
+
+                b.HasIndex("StudentId", "FeeHeadId")
+                    .IsUnique();
+
+                b.ToTable("StudentFeePlan", "fees");
+            });
+
         modelBuilder.Entity("SchoolManagement.Domain.Entities.Homework", b =>
             {
                 b.Property<string>("Id")
@@ -1377,6 +1710,131 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("Class");
             });
 
+        modelBuilder.Entity("SchoolManagement.Domain.Entities.Fees.FeeBill", b =>
+            {
+                b.HasOne("SchoolManagement.Domain.Entities.School", null)
+                    .WithMany()
+                    .HasForeignKey("SchoolId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("SchoolManagement.Domain.Entities.Student", "Student")
+                    .WithMany()
+                    .HasForeignKey("StudentId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.Navigation("Student");
+            });
+
+        modelBuilder.Entity("SchoolManagement.Domain.Entities.Fees.FeeBillItem", b =>
+            {
+                b.HasOne("SchoolManagement.Domain.Entities.Fees.FeeBill", "Bill")
+                    .WithMany("Items")
+                    .HasForeignKey("BillId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.HasOne("SchoolManagement.Domain.Entities.Fees.FeeHead", null)
+                    .WithMany()
+                    .HasForeignKey("FeeHeadId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.Navigation("Bill");
+            });
+
+        modelBuilder.Entity("SchoolManagement.Domain.Entities.Fees.FeeCounter", b =>
+            {
+                b.HasOne("SchoolManagement.Domain.Entities.School", null)
+                    .WithMany()
+                    .HasForeignKey("SchoolId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("SchoolManagement.Domain.Entities.Fees.FeeHead", b =>
+            {
+                b.HasOne("SchoolManagement.Domain.Entities.Class", "Class")
+                    .WithMany()
+                    .HasForeignKey("ClassId")
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                b.HasOne("SchoolManagement.Domain.Entities.School", null)
+                    .WithMany()
+                    .HasForeignKey("SchoolId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.Navigation("Class");
+            });
+
+        modelBuilder.Entity("SchoolManagement.Domain.Entities.Fees.Payment", b =>
+            {
+                b.HasOne("SchoolManagement.Infrastructure.Identity.ApplicationUser", null)
+                    .WithMany()
+                    .HasForeignKey("ReceivedByUserId")
+                    .OnDelete(DeleteBehavior.SetNull);
+
+                b.HasOne("SchoolManagement.Domain.Entities.School", null)
+                    .WithMany()
+                    .HasForeignKey("SchoolId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("SchoolManagement.Domain.Entities.Student", "Student")
+                    .WithMany()
+                    .HasForeignKey("StudentId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.Navigation("Student");
+            });
+
+        modelBuilder.Entity("SchoolManagement.Domain.Entities.Fees.PaymentAllocation", b =>
+            {
+                b.HasOne("SchoolManagement.Domain.Entities.Fees.FeeBill", "Bill")
+                    .WithMany("Allocations")
+                    .HasForeignKey("BillId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("SchoolManagement.Domain.Entities.Fees.Payment", "Payment")
+                    .WithMany("Allocations")
+                    .HasForeignKey("PaymentId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.Navigation("Bill");
+
+                b.Navigation("Payment");
+            });
+
+        modelBuilder.Entity("SchoolManagement.Domain.Entities.Fees.StudentFeePlan", b =>
+            {
+                b.HasOne("SchoolManagement.Domain.Entities.Fees.FeeHead", "FeeHead")
+                    .WithMany()
+                    .HasForeignKey("FeeHeadId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("SchoolManagement.Domain.Entities.School", null)
+                    .WithMany()
+                    .HasForeignKey("SchoolId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("SchoolManagement.Domain.Entities.Student", "Student")
+                    .WithMany()
+                    .HasForeignKey("StudentId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.Navigation("FeeHead");
+
+                b.Navigation("Student");
+            });
+
         modelBuilder.Entity("SchoolManagement.Domain.Entities.Homework", b =>
             {
                 b.HasOne("SchoolManagement.Domain.Entities.Section", "Section")
@@ -1640,6 +2098,18 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("Items");
 
                 b.Navigation("Payments");
+            });
+
+        modelBuilder.Entity("SchoolManagement.Domain.Entities.Fees.FeeBill", b =>
+            {
+                b.Navigation("Allocations");
+
+                b.Navigation("Items");
+            });
+
+        modelBuilder.Entity("SchoolManagement.Domain.Entities.Fees.Payment", b =>
+            {
+                b.Navigation("Allocations");
             });
 
         modelBuilder.Entity("SchoolManagement.Domain.Entities.School", b =>

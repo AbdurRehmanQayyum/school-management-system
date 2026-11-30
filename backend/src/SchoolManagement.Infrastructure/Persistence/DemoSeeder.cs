@@ -25,6 +25,7 @@ public static class DemoSeeder
         {
             await EnsurePrincipalAsync(users, existingSchool, cancellationToken);
             await transaction.CommitAsync(cancellationToken);
+            await Fees.FeeDemoSeeder.SeedAsync(services, existingSchool.Id, cancellationToken);
             logger.LogInformation("DEMO already exists; Identity roles and principal ensured, school data unchanged.");
             return;
         }
@@ -54,6 +55,7 @@ public static class DemoSeeder
         await db.SaveChangesAsync(cancellationToken);
         await EnsurePrincipalAsync(users, school, cancellationToken);
         await transaction.CommitAsync(cancellationToken);
+        await Fees.FeeDemoSeeder.SeedAsync(services, school.Id, cancellationToken);
         logger.LogInformation("Seeded DEMO: 5 classes, 10 sections, 25 subjects and 30 students.");
     }
 

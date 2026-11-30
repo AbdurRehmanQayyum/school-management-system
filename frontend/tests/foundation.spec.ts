@@ -11,9 +11,9 @@ async function login(
   password = "admin12345",
 ) {
   await page.goto("/login");
-  await page.getByLabel("School code", { exact: true }).fill(schoolCode);
-  await page.getByLabel("Username", { exact: true }).fill(username);
-  await page.getByLabel("Password", { exact: true }).fill(password);
+  await page.getByLabel(/^School code\s*\*?$/).fill(schoolCode);
+  await page.getByLabel(/^Username\s*\*?$/).fill(username);
+  await page.getByLabel(/^Password\s*\*?$/).fill(password);
   await page
     .getByRole("button", { name: "Sign in to your school", exact: true })
     .click();
@@ -32,15 +32,17 @@ test("principal foundation works against the real .NET API", async ({
   page.on("pageerror", (error) => pageErrors.push(error.message));
   await page.goto("/dashboard/classes");
   await expect(page).toHaveURL(/\/login/);
-  await page.getByLabel("School code", { exact: true }).fill("DEMO");
-  await page.getByLabel("Username", { exact: true }).fill("admin");
-  await page.getByLabel("Password", { exact: true }).fill("IncorrectPassword");
+  await page.getByLabel(/^School code\s*\*?$/).fill("DEMO");
+  await page.getByLabel(/^Username\s*\*?$/).fill("admin");
+  await page.getByLabel(/^Password\s*\*?$/).fill("IncorrectPassword");
   await page
     .getByRole("button", { name: "Sign in to your school", exact: true })
     .click();
-  await expect(page.getByRole("alert")).toContainText(
-    "Invalid school code, username or password.",
-  );
+  await expect(
+    page
+      .getByRole("alert")
+      .filter({ hasText: "Invalid school code, username or password." }),
+  ).toContainText("Invalid school code, username or password.");
   await login(page);
   await expect(
     page.getByRole("heading", { name: "Welcome back, admin." }),
@@ -58,16 +60,14 @@ test("principal foundation works against the real .NET API", async ({
 
   const code = `UI_${Date.now()}`;
   await page.goto("/signup");
-  await page
-    .getByLabel("School name", { exact: true })
-    .fill("Crescent Public School");
-  await page.getByLabel("School code", { exact: true }).fill(code);
-  await page.getByLabel("Owner name", { exact: true }).fill("Ahmed Khan");
-  await page.getByLabel("School phone", { exact: true }).fill("03001234567");
-  await page.getByLabel("Address", { exact: true }).fill("Lahore, Pakistan");
-  await page.getByLabel("Principal name", { exact: true }).fill("Ahmed Khan");
-  await page.getByLabel("Username", { exact: true }).fill("principal");
-  await page.getByLabel("Password", { exact: true }).fill("Principal12345");
+  await page.getByLabel(/^School name\s*\*?$/).fill("Crescent Public School");
+  await page.getByLabel(/^School code\s*\*?$/).fill(code);
+  await page.getByLabel(/^Owner name\s*\*?$/).fill("Ahmed Khan");
+  await page.getByLabel(/^School phone\s*\*?$/).fill("03001234567");
+  await page.getByLabel(/^Address\s*\*?$/).fill("Lahore, Pakistan");
+  await page.getByLabel(/^Principal name\s*\*?$/).fill("Ahmed Khan");
+  await page.getByLabel(/^Username\s*\*?$/).fill("principal");
+  await page.getByLabel(/^Password\s*\*?$/).fill("Principal12345");
   await page.getByRole("button", { name: "Create school workspace" }).click();
   await expect(page).toHaveURL(/\/dashboard$/);
   await expect(
@@ -101,7 +101,7 @@ test("principal foundation works against the real .NET API", async ({
   await page.getByRole("button", { name: "Add section", exact: true }).click();
   await expect(page.getByText("Section A", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Rename section A" }).click();
-  await page.getByLabel("Rename section", { exact: true }).fill("B");
+  await page.getByLabel(/^Rename section\s*\*?$/).fill("B");
   await page.getByRole("button", { name: "Save", exact: true }).click();
   await expect(page.getByText("Section B", { exact: true })).toBeVisible();
   await page.keyboard.press("Escape");
@@ -148,21 +148,17 @@ test("principal foundation works against the real .NET API", async ({
     .getByRole("button", { name: "Admit student", exact: true })
     .click();
   await expect(page.getByText("This field is required.").first()).toBeVisible();
-  await page.getByLabel("Admission number", { exact: true }).fill("UI-001");
-  await page.getByLabel("Student name", { exact: true }).fill("Hassan Ahmed");
-  await page
-    .getByLabel("Father’s name", { exact: true })
-    .fill("Muhammad Ahmed");
-  await page.getByLabel("Roll number", { exact: true }).fill("1");
-  await page.getByLabel("Date of birth", { exact: true }).fill("2015-05-12");
-  await page.getByLabel("Mobile number", { exact: true }).fill("03001234567");
-  await page
-    .getByLabel("Home address", { exact: true })
-    .fill("Lahore, Pakistan");
-  await page.getByLabel("Monthly discount (Rs.)", { exact: true }).fill("100");
+  await page.getByLabel(/^Admission number\s*\*?$/).fill("UI-001");
+  await page.getByLabel(/^Student name\s*\*?$/).fill("Hassan Ahmed");
+  await page.getByLabel(/^Father’s name\s*\*?$/).fill("Muhammad Ahmed");
+  await page.getByLabel(/^Roll number\s*\*?$/).fill("1");
+  await page.getByLabel(/^Date of birth\s*\*?$/).fill("2015-05-12");
+  await page.getByLabel(/^Mobile number\s*\*?$/).fill("03001234567");
+  await page.getByLabel(/^Home address\s*\*?$/).fill("Lahore, Pakistan");
+  await page.getByLabel(/^Monthly discount \(Rs\.\)\s*\*?$/).fill("100");
   await select(page, "Class", "Class 6");
   await select(page, "Section", "Section B");
-  await page.getByLabel("Student photo", { exact: true }).setInputFiles({
+  await page.getByLabel(/^Student photo\s*\*?$/).setInputFiles({
     name: "student.png",
     mimeType: "image/png",
     buffer: Buffer.from(
@@ -230,7 +226,11 @@ test("principal foundation works against the real .NET API", async ({
       .getByText("The operation conflicts with an existing or related record.")
       .first(),
   ).toBeVisible();
-  await page.keyboard.press("Escape");
+  await expect(page.getByRole("alertdialog")).toHaveCount(0);
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: "Close", exact: true })
+    .click();
   await select(page, "Active campus", "Main Campus");
   await expect(
     page.getByRole("heading", { name: "Build your first classroom" }),
@@ -247,17 +247,15 @@ test("principal foundation works against the real .NET API", async ({
   expect(foreignClass.status()).toBe(404);
 
   await page.goto("/dashboard/settings");
-  await page.getByLabel("School phone", { exact: true }).fill("03112223344");
-  await page.getByLabel("Late fine (Rs.)", { exact: true }).fill("75");
+  await page.getByLabel(/^School phone\s*\*?$/).fill("03112223344");
+  await page.getByLabel(/^Late fine \(Rs\.\)\s*\*?$/).fill("75");
   await page.getByRole("button", { name: "Save changes", exact: true }).click();
   await expect(page.getByText("Settings saved", { exact: true })).toBeVisible();
   await page.reload();
-  await expect(page.getByLabel("School phone", { exact: true })).toHaveValue(
+  await expect(page.getByLabel(/^School phone\s*\*?$/)).toHaveValue(
     "03112223344",
   );
-  await expect(page.getByLabel("Late fine (Rs.)", { exact: true })).toHaveValue(
-    "75",
-  );
+  await expect(page.getByLabel(/^Late fine \(Rs\.\)\s*\*?$/)).toHaveValue("75");
   for (const feature of [
     "fees",
     "attendance",

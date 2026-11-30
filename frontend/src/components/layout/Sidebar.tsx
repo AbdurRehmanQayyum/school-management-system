@@ -1,5 +1,8 @@
 "use client";
 
+import { Fragment } from "react";
+import { useSession } from "next-auth/react";
+import { canManageFees } from "@/lib/fees/money";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -25,7 +28,6 @@ const navigation = [
   { label: "Classes & sections", href: "/dashboard/classes", icon: School },
   { label: "Subjects", href: "/dashboard/subjects", icon: LibraryBig },
   { label: "Teachers", href: "/dashboard/teachers", icon: GraduationCap },
-  { label: "Fees", href: "/dashboard/fees", icon: ReceiptText },
   { label: "Attendance", href: "/dashboard/attendance", icon: CalendarCheck2 },
   { label: "Exams", href: "/dashboard/exams", icon: ClipboardList },
   { label: "Finance", href: "/dashboard/finance", icon: Landmark },
@@ -39,6 +41,7 @@ export function Sidebar({
   onNavigate?: () => void;
 }) {
   const pathname = usePathname();
+  const feesAllowed = canManageFees(useSession().data?.user.role);
   const item = (label: string, href: string, Icon: typeof Settings) => {
     const active =
       href === "/dashboard" ? pathname === href : pathname.startsWith(href);
@@ -80,8 +83,33 @@ export function Sidebar({
           {schoolName}
         </p>
       </div>
-      <nav aria-label="Main navigation" className="flex-1 space-y-1">
-        {navigation.map((nav) => item(nav.label, nav.href, nav.icon))}
+      <nav
+        aria-label="Main navigation"
+        className="min-h-0 flex-1 space-y-1 overflow-y-auto"
+      >
+        {navigation.map((nav) => (
+          <Fragment key={nav.href}>
+            {item(nav.label, nav.href, nav.icon)}
+            {nav.label === "Students" && feesAllowed && (
+              <details open className="py-1">
+                <summary className="flex cursor-pointer items-center gap-3 px-3 py-3 text-sm font-medium text-slate-300">
+                  <ReceiptText className="size-[19px]" />
+                  Fees
+                </summary>
+                <div className="ml-3 border-l border-white/10 pl-2">
+                  {[
+                    ["Fee Heads", "heads"],
+                    ["Bills", "bills"],
+                    ["Payments", "payments"],
+                    ["Defaulters", "defaulters"],
+                  ].map(([label, route]) =>
+                    item(label, "/dashboard/fees/" + route, ReceiptText),
+                  )}
+                </div>
+              </details>
+            )}
+          </Fragment>
+        ))}
         <div className="my-5 border-t border-white/10" />
         {item("School settings", "/dashboard/settings", Settings)}
       </nav>

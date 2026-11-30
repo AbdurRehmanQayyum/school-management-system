@@ -24,7 +24,11 @@ export async function apiClient<T>(
   const headers = new Headers(options.headers);
   if (!options.public) {
     const session = await (await import("./auth")).auth();
-    if (!session?.token || session.error || session.user.role !== "PRINCIPAL")
+    if (
+      !session?.token ||
+      session.error ||
+      (!path.startsWith("/fees/") && session.user.role !== "PRINCIPAL")
+    )
       throw new ApiError(401, {
         status: 401,
         title: "Your session has expired. Please sign in again.",

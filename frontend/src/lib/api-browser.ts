@@ -5,7 +5,7 @@ import { ApiError, readProblem } from "./api-error";
 export async function browserApi<T>(
   path: string,
   options: {
-    method?: "GET" | "POST" | "PATCH" | "DELETE";
+    method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
     body?: unknown;
     query?: Record<string, string | number | undefined>;
     signal?: AbortSignal;

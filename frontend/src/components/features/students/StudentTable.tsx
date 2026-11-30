@@ -28,6 +28,7 @@ import { useActiveCampus } from "@/lib/campus-context";
 import { initials } from "@/lib/utils";
 import { errorMessage } from "@/lib/api-error";
 import { toast } from "@/hooks/use-toast";
+import { FeePlanRowAction } from "@/components/features/fees/FeePlanRowAction";
 import { StudentFilters } from "./StudentFilters";
 import { StudentForm } from "./StudentForm";
 import type { StudentDetail, StudentFilters as Filters } from "@/types/api";
@@ -212,6 +213,7 @@ export function StudentTable() {
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
+                      <FeePlanRowAction studentId={student.id} />
                       <DropdownMenuItem asChild>
                         <Link href={`/dashboard/students/${student.id}`}>
                           <Eye className="size-4" />

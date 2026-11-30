@@ -1,0 +1,193 @@
+#fee-print-root {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: auto;
+  background: #e8edf3;
+  color: #111827;
+}
+#fee-print-root .fee-print-controls {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 24px;
+  background: white;
+  border-bottom: 1px solid #cbd5e1;
+  font-size: 14px;
+}
+#fee-print-root .fee-print-controls p {
+  font-size: 12px;
+  color: #475569;
+}
+#fee-print-root .fee-print-warning {
+  flex-basis: 100%;
+  color: #b91c1c !important;
+}
+#fee-print-root .fee-paper-preview {
+  width: max-content;
+  min-width: 100%;
+  padding: 24px;
+}
+#fee-print-root .fee-sheet {
+  width: 194mm;
+  height: 281mm;
+  box-sizing: border-box;
+  margin: 0 auto;
+  background: white;
+  padding: 0;
+  box-shadow: 0 2px 15px #0002;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  line-height: 1.25;
+}
+#fee-print-root .fee-bill-sheet {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 4mm minmax(0, 1fr) 4mm minmax(0, 1fr);
+}
+#fee-print-root .fee-receipt-sheet {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 4mm minmax(0, 1fr);
+}
+#fee-print-root .fee-copy {
+  min-height: 0;
+  padding: 3mm;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+}
+#fee-print-root .fee-cut {
+  border-top: 1px dashed #9ca3af;
+  text-align: center;
+  align-self: center;
+  width: 100%;
+  color: #64748b;
+  font-size: 10px;
+  line-height: 3mm;
+}
+#fee-print-root .fee-print-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid #64748b;
+  padding-bottom: 1.5mm;
+  margin-bottom: 1.5mm;
+  gap: 12px;
+}
+#fee-print-root h2 {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0;
+}
+#fee-print-root h3 {
+  font-size: 12px;
+  font-weight: 700;
+  margin: 0;
+}
+#fee-print-root .fee-print-student {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1mm 4mm;
+  margin: 1.5mm 0;
+}
+#fee-print-root table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+#fee-print-root th {
+  background: #f1f5f9;
+  font-weight: 700;
+  text-align: left;
+}
+#fee-print-root th,
+#fee-print-root td {
+  border-bottom: 1px solid #d1d5db;
+  padding: 1mm 1.5mm;
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+#fee-print-root .fee-number {
+  text-align: right;
+  white-space: nowrap;
+}
+#fee-print-root .fee-print-totals {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 2mm 4mm;
+  padding: 2mm 0;
+  border-bottom: 1px solid #94a3b8;
+}
+#fee-print-root .fee-print-signatures {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  padding-top: 4mm;
+  font-size: 10px;
+}
+#fee-print-root .fee-print-signatures span {
+  min-width: 35mm;
+  border-top: 1px solid #64748b;
+  padding-top: 1mm;
+}
+#fee-print-root .fee-print-note {
+  margin-top: 3mm;
+  overflow-wrap: anywhere;
+}
+#fee-print-root .fee-report-sheet {
+  height: auto;
+  min-height: 281mm;
+  padding: 4mm;
+}
+#fee-print-root .fee-report-sheet thead {
+  display: table-header-group;
+}
+#fee-print-root .fee-report-sheet tr {
+  break-inside: avoid;
+}
+@media print {
+  @page fees-document {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+  body.fee-print-open {
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: white !important;
+  }
+  body.fee-print-open > :not(#fee-print-root) {
+    display: none !important;
+  }
+  body.fee-print-open #fee-print-root {
+    position: static !important;
+    inset: auto !important;
+    overflow: visible !important;
+    background: white !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  #fee-print-root .fee-print-controls {
+    display: none !important;
+  }
+  #fee-print-root .fee-paper-preview {
+    padding: 0 !important;
+    width: auto !important;
+    min-width: 0 !important;
+  }
+  #fee-print-root .fee-sheet {
+    page: fees-document;
+    margin: 0 !important;
+    box-shadow: none !important;
+    break-after: page;
+  }
+  #fee-print-root .fee-sheet:last-child {
+    break-after: auto;
+  }
+}

@@ -27,7 +27,9 @@ export async function apiClient<T>(
     if (
       !session?.token ||
       session.error ||
-      (!path.startsWith("/fees/") && session.user.role !== "PRINCIPAL")
+      (!path.startsWith("/fees/") &&
+        !path.startsWith("/attendance/") &&
+        session.user.role !== "PRINCIPAL")
     )
       throw new ApiError(401, {
         status: 401,

@@ -28,6 +28,7 @@ import { useActiveCampus } from "@/lib/campus-context";
 import { initials } from "@/lib/utils";
 import { errorMessage } from "@/lib/api-error";
 import { toast } from "@/hooks/use-toast";
+import { AttendanceRowAction } from "@/components/features/attendance/AttendanceRowAction";
 import { FeePlanRowAction } from "@/components/features/fees/FeePlanRowAction";
 import { StudentFilters } from "./StudentFilters";
 import { StudentForm } from "./StudentForm";
@@ -214,6 +215,7 @@ export function StudentTable() {
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
                       <FeePlanRowAction studentId={student.id} />
+                      <AttendanceRowAction studentId={student.id} />
                       <DropdownMenuItem asChild>
                         <Link href={`/dashboard/students/${student.id}`}>
                           <Eye className="size-4" />

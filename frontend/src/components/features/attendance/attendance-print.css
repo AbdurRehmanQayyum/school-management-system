@@ -1,0 +1,125 @@
+#fee-print-root .attendance-print-paper {
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 0;
+  background: white;
+  color: #111827;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  line-height: 1.25;
+  box-shadow: 0 2px 15px #0002;
+}
+#fee-print-root .attendance-register {
+  width: 281mm;
+  min-height: 194mm;
+}
+#fee-print-root .attendance-report {
+  width: 194mm;
+  min-height: 281mm;
+}
+#fee-print-root .attendance-print-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 8mm;
+  border-bottom: 1px solid #64748b;
+  margin-bottom: 3mm;
+  padding-bottom: 2mm;
+}
+#fee-print-root .attendance-print-heading h2 {
+  font-size: 15px;
+  font-weight: 700;
+}
+#fee-print-root .attendance-print-heading h3 {
+  font-size: 12px;
+  font-weight: 700;
+}
+#fee-print-root .attendance-print-footer {
+  margin-top: 3mm;
+  font-size: 9px;
+}
+#fee-print-root .attendance-matrix-print {
+  table-layout: fixed;
+  width: 100%;
+  font-size: 9px;
+  border-collapse: collapse;
+}
+#fee-print-root .attendance-matrix-print .attendance-roll-col {
+  width: 7mm;
+}
+#fee-print-root .attendance-matrix-print .attendance-name-col {
+  width: 38mm;
+}
+#fee-print-root .attendance-matrix-print .attendance-total-col {
+  width: 6mm;
+}
+#fee-print-root .attendance-matrix-print .attendance-percent-col {
+  width: 12mm;
+}
+#fee-print-root .attendance-matrix-print th,
+#fee-print-root .attendance-matrix-print td {
+  position: static;
+  min-width: 0;
+  max-width: none;
+  width: auto;
+  height: 6mm;
+  padding: 1mm 0.5mm;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+  font-size: 9px;
+  box-shadow: none;
+  border: 1px solid #cbd5e1;
+  text-align: center;
+}
+#fee-print-root .attendance-matrix-print .attendance-name {
+  text-align: left;
+}
+#fee-print-root .attendance-print-paper thead {
+  display: table-header-group;
+}
+#fee-print-root .attendance-print-paper tr {
+  break-inside: avoid;
+}
+@media print {
+  @page attendance-landscape {
+    size: A4 landscape;
+    margin: 8mm;
+  }
+  @page attendance-report {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+  #fee-print-root .attendance-register {
+    page: attendance-landscape;
+  }
+  #fee-print-root .attendance-report {
+    page: attendance-report;
+  }
+  #fee-print-root .attendance-print-paper {
+    margin: 0;
+    box-shadow: none;
+    padding: 0;
+    min-height: 0;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  #fee-print-root .attendance-matrix-print .attendance-status-PRESENT {
+    background: #dcfce7 !important;
+    color: #14532d !important;
+  }
+  #fee-print-root .attendance-matrix-print .attendance-status-ABSENT {
+    background: #fef3c7 !important;
+    color: #92400e !important;
+  }
+  #fee-print-root .attendance-matrix-print .attendance-status-LEAVE {
+    background: #e2e8f0 !important;
+    color: #334155 !important;
+  }
+  #fee-print-root .attendance-matrix-print .attendance-status-LATE {
+    background: #ffedd5 !important;
+    color: #9a3412 !important;
+  }
+  #fee-print-root .attendance-matrix-print thead {
+    display: table-header-group;
+  }
+}

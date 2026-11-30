@@ -2,6 +2,7 @@
 
 import { Fragment } from "react";
 import { useSession } from "next-auth/react";
+import { canMarkAttendance } from "@/components/features/attendance/roles";
 import { canManageFees } from "@/lib/fees/money";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -28,7 +29,6 @@ const navigation = [
   { label: "Classes & sections", href: "/dashboard/classes", icon: School },
   { label: "Subjects", href: "/dashboard/subjects", icon: LibraryBig },
   { label: "Teachers", href: "/dashboard/teachers", icon: GraduationCap },
-  { label: "Attendance", href: "/dashboard/attendance", icon: CalendarCheck2 },
   { label: "Exams", href: "/dashboard/exams", icon: ClipboardList },
   { label: "Finance", href: "/dashboard/finance", icon: Landmark },
   { label: "Homework", href: "/dashboard/homework", icon: NotebookPen },
@@ -41,7 +41,9 @@ export function Sidebar({
   onNavigate?: () => void;
 }) {
   const pathname = usePathname();
-  const feesAllowed = canManageFees(useSession().data?.user.role);
+  const role = useSession().data?.user.role;
+  const feesAllowed = canManageFees(role);
+  const attendanceAllowed = canMarkAttendance(role);
   const item = (label: string, href: string, Icon: typeof Settings) => {
     const active =
       href === "/dashboard" ? pathname === href : pathname.startsWith(href);
@@ -104,6 +106,28 @@ export function Sidebar({
                     ["Defaulters", "defaulters"],
                   ].map(([label, route]) =>
                     item(label, "/dashboard/fees/" + route, ReceiptText),
+                  )}
+                </div>
+              </details>
+            )}
+            {nav.label === "Students" && attendanceAllowed && (
+              <details open className="py-1">
+                <summary className="flex cursor-pointer items-center gap-3 px-3 py-3 text-sm font-medium text-slate-300">
+                  <CalendarCheck2 className="size-[19px]" />
+                  Attendance
+                </summary>
+                <div className="ml-3 border-l border-white/10 pl-2">
+                  {[
+                    ["Mark Attendance", "mark"],
+                    ["Monthly Grid", "grid"],
+                    ["Absentees", "absentees"],
+                    ["Low Attendance", "low"],
+                  ].map(([label, route]) =>
+                    item(
+                      label,
+                      "/dashboard/attendance/" + route,
+                      CalendarCheck2,
+                    ),
                   )}
                 </div>
               </details>

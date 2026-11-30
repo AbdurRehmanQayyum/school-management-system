@@ -1,0 +1,81 @@
+.attendance-matrix {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 12px;
+}
+.attendance-matrix th,
+.attendance-matrix td {
+  min-width: 36px;
+  height: 44px;
+  padding: 6px;
+  border-right: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: center;
+  white-space: nowrap;
+}
+.attendance-matrix thead th {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #f8fafc;
+  color: #475569;
+  font-weight: 600;
+}
+.attendance-matrix .attendance-roll {
+  position: sticky;
+  left: 0;
+  z-index: 10;
+  min-width: 52px;
+  width: 52px;
+  background: white;
+}
+.attendance-matrix .attendance-name {
+  position: sticky;
+  left: 52px;
+  z-index: 10;
+  min-width: 160px;
+  max-width: 230px;
+  text-align: left;
+  background: white;
+  box-shadow: 2px 0 3px #0001;
+}
+.attendance-matrix thead .attendance-roll,
+.attendance-matrix thead .attendance-name {
+  z-index: 30;
+  background: #f8fafc;
+}
+.attendance-matrix .attendance-weekend {
+  background: #f1f5f9;
+}
+.attendance-matrix .attendance-unmarked {
+  color: #94a3b8;
+}
+.attendance-matrix .attendance-status-PRESENT {
+  background: #dcfce7;
+  color: #14532d;
+  font-weight: 600;
+}
+.attendance-matrix .attendance-status-ABSENT {
+  background: #fef3c7;
+  color: #92400e;
+  font-weight: 600;
+}
+.attendance-matrix .attendance-status-LEAVE {
+  background: #e2e8f0;
+  color: #334155;
+  font-weight: 600;
+}
+.attendance-matrix .attendance-status-LATE {
+  background: #ffedd5;
+  color: #9a3412;
+  font-weight: 600;
+}
+.attendance-matrix .attendance-total {
+  background: #f8fafc;
+  font-weight: 600;
+}
+.attendance-matrix .attendance-percentage {
+  min-width: 64px;
+  background: #f8fafc;
+}

@@ -8,8 +8,10 @@ export function PrintOverlay({
   title,
   onClose,
   children,
+  paperLabel = "A4 portrait · 8 mm margins · actual paper layout",
 }: {
   title: string;
+  paperLabel?: string;
   onClose: () => void;
   children: ReactNode;
 }) {
@@ -73,7 +75,7 @@ export function PrintOverlay({
       <div className="fee-print-controls">
         <div>
           <strong>{title}</strong>
-          <p>A4 portrait · 8 mm margins · actual paper layout</p>
+          <p>{paperLabel}</p>
         </div>
         <div className="flex gap-3">
           <Button ref={close} variant="outline" onClick={onClose}>

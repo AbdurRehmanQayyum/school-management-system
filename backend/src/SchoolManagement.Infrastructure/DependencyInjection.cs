@@ -16,6 +16,8 @@ using SchoolManagement.Infrastructure.Fees;
 using SchoolManagement.Infrastructure.Persistence.Repositories.Fees;
 using SchoolManagement.Infrastructure.AttendanceTracking;
 using SchoolManagement.Infrastructure.Persistence.Repositories.AttendanceTracking;
+using SchoolManagement.Infrastructure.Exams;
+using SchoolManagement.Infrastructure.Persistence.Repositories.Exams;
 
 namespace SchoolManagement.Infrastructure;
 
@@ -39,9 +41,12 @@ public static class DependencyInjection
         services.AddScoped<IPaymentRepository, PaymentRepository>();
         services.AddScoped<IFeeUnitOfWork, FeeUnitOfWork>();
         services.AddScoped<IFeeService, FeeService>();
-        services.AddScoped<IClaimsTransformation, AttendanceRoleClaimsTransformation>();
+        services.AddScoped<IClaimsTransformation, ExamRoleClaimsTransformation>();
         services.AddScoped<IAttendanceRepository, AttendanceRepository>();
         services.AddScoped<IAttendanceService, AttendanceService>();
+        services.AddScoped<IExamRepository, ExamRepository>();
+        services.AddScoped<IExamUnitOfWork, ExamUnitOfWork>();
+        services.AddScoped<IExamService, ExamService>();
 
         // Identity core + role stores; CheckPasswordSignInAsync never issues cookies.
         services.AddIdentityCore<ApplicationUser>(options =>

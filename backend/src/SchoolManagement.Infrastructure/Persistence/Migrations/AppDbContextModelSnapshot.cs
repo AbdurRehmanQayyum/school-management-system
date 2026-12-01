@@ -367,6 +367,246 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("ExamType", (string)null);
             });
 
+        modelBuilder.Entity("SchoolManagement.Domain.Entities.Exams.Exam", b =>
+            {
+                b.Property<string>("Id")
+                    .HasColumnType("text");
+
+                b.Property<DateTime>("CreatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<DateOnly?>("EndDate")
+                    .HasColumnType("date");
+
+                b.Property<string>("ExamTypeId")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<string>("SchoolId")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<DateOnly>("StartDate")
+                    .HasColumnType("date");
+
+                b.Property<string>("Status")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<string>("Title")
+                    .IsRequired()
+                    .HasMaxLength(200)
+                    .HasColumnType("character varying(200)");
+
+                b.Property<DateTime>("UpdatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.HasKey("Id")
+                    .HasName("PK_Exams_Exam");
+
+                b.HasIndex("ExamTypeId")
+                    .HasDatabaseName("IX_Exam_ExamTypeId1");
+
+                b.HasIndex("SchoolId", "ExamTypeId", "Title")
+                    .IsUnique()
+                    .HasDatabaseName("UX_Exam_School_Type_Title");
+
+                b.HasIndex("SchoolId", "Status", "StartDate");
+
+                b.ToTable("Exam", "exams");
+            });
+
+        modelBuilder.Entity("SchoolManagement.Domain.Entities.Exams.ExamMark", b =>
+            {
+                b.Property<string>("Id")
+                    .HasColumnType("text");
+
+                b.Property<DateTime>("CreatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<string>("EnteredByUserId")
+                    .HasColumnType("text");
+
+                b.Property<string>("ExamId")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<string>("ExamSubjectId")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<bool>("IsAbsent")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("boolean")
+                    .HasDefaultValue(false);
+
+                b.Property<decimal>("MarksObtained")
+                    .HasPrecision(5, 2)
+                    .HasColumnType("numeric(5,2)");
+
+                b.Property<string>("Remarks")
+                    .HasMaxLength(200)
+                    .HasColumnType("character varying(200)");
+
+                b.Property<string>("SchoolId")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<string>("StudentId")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<DateTime>("UpdatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.HasKey("Id")
+                    .HasName("PK_Exams_ExamMark");
+
+                b.HasIndex("EnteredByUserId");
+
+                b.HasIndex("ExamId");
+
+                b.HasIndex("StudentId");
+
+                b.HasIndex("ExamSubjectId", "StudentId")
+                    .IsUnique()
+                    .HasDatabaseName("UX_ExamMark_Subject_Student");
+
+                b.HasIndex("SchoolId", "ExamId", "StudentId");
+
+                b.ToTable("ExamMark", "exams");
+            });
+
+        modelBuilder.Entity("SchoolManagement.Domain.Entities.Exams.ExamSubject", b =>
+            {
+                b.Property<string>("Id")
+                    .HasColumnType("text");
+
+                b.Property<string>("ClassId")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<DateTime>("CreatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<DateOnly?>("ExamDate")
+                    .HasColumnType("date");
+
+                b.Property<string>("ExamId")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<int>("PassingMarks")
+                    .HasColumnType("integer");
+
+                b.Property<string>("SchoolId")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<string>("SubjectId")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<int>("TotalMarks")
+                    .HasColumnType("integer");
+
+                b.Property<DateTime>("UpdatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.HasKey("Id")
+                    .HasName("PK_Exams_ExamSubject");
+
+                b.HasIndex("ClassId");
+
+                b.HasIndex("SubjectId");
+
+                b.HasIndex("ExamId", "ClassId", "SubjectId")
+                    .IsUnique()
+                    .HasDatabaseName("UX_ExamSubject_Exam_Class_Subject");
+
+                b.HasIndex("SchoolId", "ExamId", "ClassId");
+
+                b.ToTable("ExamSubject", "exams");
+            });
+
+        modelBuilder.Entity("SchoolManagement.Domain.Entities.Exams.ExamType", b =>
+            {
+                b.Property<string>("Id")
+                    .HasColumnType("text");
+
+                b.Property<DateTime>("CreatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<bool>("IsActive")
+                    .HasColumnType("boolean");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasMaxLength(200)
+                    .HasColumnType("character varying(200)");
+
+                b.Property<string>("SchoolId")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<DateTime>("UpdatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.HasKey("Id")
+                    .HasName("PK_Exams_ExamType");
+
+                b.HasIndex("SchoolId", "Name")
+                    .IsUnique()
+                    .HasDatabaseName("UX_ExamType_School_Name");
+
+                b.ToTable("ExamType", "exams");
+            });
+
+        modelBuilder.Entity("SchoolManagement.Domain.Entities.Exams.GradeScale", b =>
+            {
+                b.Property<string>("Id")
+                    .HasColumnType("text");
+
+                b.Property<DateTime>("CreatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<string>("GradeName")
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .HasColumnType("character varying(50)");
+
+                b.Property<decimal>("MaxPercent")
+                    .HasPrecision(5, 2)
+                    .HasColumnType("numeric(5,2)");
+
+                b.Property<decimal>("MinPercent")
+                    .HasPrecision(5, 2)
+                    .HasColumnType("numeric(5,2)");
+
+                b.Property<string>("Remarks")
+                    .HasMaxLength(1000)
+                    .HasColumnType("character varying(1000)");
+
+                b.Property<string>("SchoolId")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<int>("SortOrder")
+                    .HasColumnType("integer");
+
+                b.Property<DateTime>("UpdatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.HasKey("Id")
+                    .HasName("PK_Exams_GradeScale");
+
+                b.HasIndex("SchoolId", "GradeName")
+                    .IsUnique()
+                    .HasDatabaseName("UX_GradeScale_School_Name");
+
+                b.ToTable("GradeScale", "exams");
+            });
+
         modelBuilder.Entity("SchoolManagement.Domain.Entities.Expense", b =>
             {
                 b.Property<string>("Id")
@@ -1716,6 +1956,112 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .IsRequired();
 
                 b.Navigation("School");
+            });
+
+        modelBuilder.Entity("SchoolManagement.Domain.Entities.Exams.Exam", b =>
+            {
+                b.HasOne("SchoolManagement.Domain.Entities.Exams.ExamType", "ExamType")
+                    .WithMany()
+                    .HasForeignKey("ExamTypeId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("SchoolManagement.Domain.Entities.School", null)
+                    .WithMany()
+                    .HasForeignKey("SchoolId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.Navigation("ExamType");
+            });
+
+        modelBuilder.Entity("SchoolManagement.Domain.Entities.Exams.ExamMark", b =>
+            {
+                b.HasOne("SchoolManagement.Infrastructure.Identity.ApplicationUser", null)
+                    .WithMany()
+                    .HasForeignKey("EnteredByUserId")
+                    .OnDelete(DeleteBehavior.SetNull);
+
+                b.HasOne("SchoolManagement.Domain.Entities.Exams.Exam", "Exam")
+                    .WithMany()
+                    .HasForeignKey("ExamId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.HasOne("SchoolManagement.Domain.Entities.Exams.ExamSubject", "ExamSubject")
+                    .WithMany()
+                    .HasForeignKey("ExamSubjectId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.HasOne("SchoolManagement.Domain.Entities.School", null)
+                    .WithMany()
+                    .HasForeignKey("SchoolId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("SchoolManagement.Domain.Entities.Student", "Student")
+                    .WithMany()
+                    .HasForeignKey("StudentId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Exam");
+
+                b.Navigation("ExamSubject");
+
+                b.Navigation("Student");
+            });
+
+        modelBuilder.Entity("SchoolManagement.Domain.Entities.Exams.ExamSubject", b =>
+            {
+                b.HasOne("SchoolManagement.Domain.Entities.Class", "Class")
+                    .WithMany()
+                    .HasForeignKey("ClassId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("SchoolManagement.Domain.Entities.Exams.Exam", "Exam")
+                    .WithMany()
+                    .HasForeignKey("ExamId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.HasOne("SchoolManagement.Domain.Entities.School", null)
+                    .WithMany()
+                    .HasForeignKey("SchoolId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("SchoolManagement.Domain.Entities.Subject", "Subject")
+                    .WithMany()
+                    .HasForeignKey("SubjectId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.Navigation("Class");
+
+                b.Navigation("Exam");
+
+                b.Navigation("Subject");
+            });
+
+        modelBuilder.Entity("SchoolManagement.Domain.Entities.Exams.ExamType", b =>
+            {
+                b.HasOne("SchoolManagement.Domain.Entities.School", null)
+                    .WithMany()
+                    .HasForeignKey("SchoolId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("SchoolManagement.Domain.Entities.Exams.GradeScale", b =>
+            {
+                b.HasOne("SchoolManagement.Domain.Entities.School", null)
+                    .WithMany()
+                    .HasForeignKey("SchoolId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
             });
 
         modelBuilder.Entity("SchoolManagement.Domain.Entities.Expense", b =>

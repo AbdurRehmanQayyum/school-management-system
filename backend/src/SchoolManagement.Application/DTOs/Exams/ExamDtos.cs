@@ -1,0 +1,32 @@
+using System.Text.Json.Serialization;
+using SchoolManagement.Domain.Enums.Exams;
+
+namespace SchoolManagement.Application.DTOs.Exams;
+
+public sealed record ExamTypeRequest(string Name, bool IsActive = true);
+public sealed record ExamTypeDto(string Id, string Name, bool IsActive, DateTime CreatedAt, DateTime UpdatedAt);
+public sealed record ExamTypeFilter(bool? IsActive = null, int Page = 1, int PageSize = 20);
+public sealed record ExamTypeActiveRequest([property: JsonRequired] bool IsActive);
+public sealed record ExamRequest(string TypeId, string Title, DateOnly? StartDate, DateOnly? EndDate = null);
+public sealed record ExamStatusRequest([property: JsonRequired] ExamStatus Status);
+public sealed record ExamFilter(ExamStatus? Status = null, string? TypeId = null, int Page = 1, int PageSize = 20);
+public sealed record ExamDto(string Id, string ExamTypeId, string ExamTypeName, string Title, DateOnly StartDate, DateOnly? EndDate, ExamStatus Status, DateTime CreatedAt, DateTime UpdatedAt);
+public sealed record AssignExamSubjectsRequest(string ClassId, IReadOnlyList<string>? SubjectIds = null);
+public sealed record ExamSubjectRequest(int TotalMarks, int PassingMarks, DateOnly? ExamDate = null);
+public sealed record ExamSubjectDto(string Id, string ExamId, string ClassId, string ClassName, string SubjectId, string SubjectName, int TotalMarks, int PassingMarks, DateOnly? ExamDate, DateTime CreatedAt, DateTime UpdatedAt);
+public sealed record ExamClassDto(string Id, string Name);
+public sealed record ExamSubjectNameDto(string Id, string Name);
+public sealed record ExamSubjectsDto(ExamDto Exam, ExamClassDto Class, IReadOnlyList<ExamSubjectDto> Items);
+public sealed record AssignExamSubjectsResult(int Created, int Reused, IReadOnlyList<ExamSubjectDto> Items);
+public sealed record ExamMarkEntry(string StudentId, [property: JsonRequired] decimal Marks, bool IsAbsent = false, string? Remarks = null);
+public sealed record EnterExamMarksRequest(string ExamSubjectId, IReadOnlyList<ExamMarkEntry> Entries);
+public sealed record EnterExamMarksResult(int Saved, int Updated);
+public sealed record ExamSheetStudentDto(string StudentId, string Name, int? RollNo, string SectionId, string SectionName, decimal? Marks, bool IsAbsent, string? Remarks);
+public sealed record ExamMarksSheetDto(string ExamSubjectId, ExamDto Exam, ExamClassDto Class, ExamSubjectNameDto Subject, int TotalMarks, int PassingMarks, IReadOnlyList<ExamSheetStudentDto> Students);
+public sealed record GradeScaleRequest(string GradeName, decimal MinPercent, decimal MaxPercent, int SortOrder = 0, string? Remarks = null);
+public sealed record GradeScaleDto(string Id, string GradeName, decimal MinPercent, decimal MaxPercent, int SortOrder, string? Remarks, DateTime CreatedAt, DateTime UpdatedAt);
+public sealed record ExamStudentDto(string StudentId, string AdmissionNo, string Name, string FatherName, string? Phone, string ClassId, string ClassName, string SectionId, string SectionName, int? RollNo);
+public sealed record ReportCardRowDto(ExamStudentDto Student, decimal Obtained, decimal Possible, decimal Percentage, string Grade, int Position, int AbsentCount, int UnenteredCount);
+public sealed record ReportSubjectDto(ExamSubjectNameDto Subject, int TotalMarks, int PassingMarks, decimal? MarksObtained, bool IsAbsent, decimal? Percentage, string Grade, bool? IsPassed, string? Remarks);
+public sealed record ReportCardTotalsDto(decimal Obtained, decimal Possible, decimal Percentage, string Grade, int Position, int ClassSize);
+public sealed record ReportCardDto(ExamStudentDto Student, ExamDto Exam, IReadOnlyList<ReportSubjectDto> Subjects, ReportCardTotalsDto Totals, int AbsentCount, int UnenteredCount);

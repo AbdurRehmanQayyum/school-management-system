@@ -38,6 +38,11 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : Ident
     public DbSet<Domain.Entities.Fees.PaymentAllocation> PaymentAllocations => Set<Domain.Entities.Fees.PaymentAllocation>();
     public DbSet<Domain.Entities.Fees.FeeCounter> FeeCounters => Set<Domain.Entities.Fees.FeeCounter>();
     public DbSet<StudentAttendance> StudentAttendances => Set<StudentAttendance>();
+    public DbSet<Domain.Entities.Exams.ExamType> ExaminationTypes => Set<Domain.Entities.Exams.ExamType>();
+    public DbSet<Domain.Entities.Exams.Exam> Examinations => Set<Domain.Entities.Exams.Exam>();
+    public DbSet<Domain.Entities.Exams.ExamSubject> ExamSubjects => Set<Domain.Entities.Exams.ExamSubject>();
+    public DbSet<Domain.Entities.Exams.ExamMark> ExamMarks => Set<Domain.Entities.Exams.ExamMark>();
+    public DbSet<Domain.Entities.Exams.GradeScale> GradeScales => Set<Domain.Entities.Exams.GradeScale>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

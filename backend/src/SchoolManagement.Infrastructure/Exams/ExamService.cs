@@ -11,9 +11,10 @@ using ExamType = SchoolManagement.Domain.Entities.Exams.ExamType;
 
 namespace SchoolManagement.Infrastructure.Exams;
 
-public sealed class ExamService(IExamRepository repository, IExamUnitOfWork work, ICurrentUserService current) : IExamService
+public sealed class ExamService(IExamRepository repository, IExamUnitOfWork work, ICurrentUserService current, IExamSessionLookup sessions) : IExamService
 {
     private string SchoolId => current.SchoolId;
+    private async Task<ExamDto> MapExamAsync(Exam exam, CancellationToken ct) => ExamMapping.Exam(exam, (await sessions.ResolveAsync(SchoolId, [exam.StartDate], ct))[exam.StartDate]);
     private async Task<ExamType> TypeAsync(string id, CancellationToken ct) => await repository.GetTypeAsync(SchoolId, id, ct) ?? throw new NotFoundException("Exam type not found.");
     private async Task<Exam> ExamAsync(string id, CancellationToken ct) => await repository.GetExamAsync(SchoolId, id, ct) ?? throw new NotFoundException("Exam not found.");
     private async Task<ExamSubject> SubjectAsync(string id, CancellationToken ct) => await repository.GetExamSubjectAsync(SchoolId, id, ct) ?? throw new NotFoundException("Exam subject not found.");
@@ -37,18 +38,19 @@ public sealed class ExamService(IExamRepository repository, IExamUnitOfWork work
         new PageQuery(filter.Page, filter.PageSize).Validate();
         if (filter.TypeId is not null) await TypeAsync(filter.TypeId, ct);
         var page = await repository.ListExamsAsync(SchoolId, filter, ct);
-        return new(page.Items.Select(ExamMapping.Exam).ToList(), page.Total, page.Page, page.PageSize);
+        var names = await sessions.ResolveAsync(SchoolId, page.Items.Select(x => x.StartDate).ToArray(), ct);
+        return new(page.Items.Select(x => ExamMapping.Exam(x, names[x.StartDate])).ToList(), page.Total, page.Page, page.PageSize);
     }
-    public async Task<ExamDto> GetExamAsync(string id, CancellationToken ct = default) => ExamMapping.Exam(await ExamAsync(id, ct));
-    public async Task<ExamDto> CreateExamAsync(ExamRequest request, CancellationToken ct = default) => ExamMapping.Exam(await work.ExecuteAsync(SchoolId, async token =>
+    public async Task<ExamDto> GetExamAsync(string id, CancellationToken ct = default) => await MapExamAsync(await ExamAsync(id, ct), ct);
+    public async Task<ExamDto> CreateExamAsync(ExamRequest request, CancellationToken ct = default) => await MapExamAsync(await work.ExecuteAsync(SchoolId, async token =>
     {
         var type = await TypeAsync(request.TypeId, token);
         if (!type.IsActive) throw new ValidationException("Choose an active exam type.");
         var entity = new Exam { ExamTypeId = type.Id, ExamType = type, Title = request.Title.Trim(), StartDate = request.StartDate ?? throw new ValidationException("Start date is required."), EndDate = request.EndDate };
         await repository.AddExamAsync(SchoolId, entity, token);
         return entity;
-    }, ct));
-    public async Task<ExamDto> UpdateExamAsync(string id, ExamRequest request, CancellationToken ct = default) => ExamMapping.Exam(await work.ExecuteAsync(SchoolId, async token =>
+    }, ct), ct);
+    public async Task<ExamDto> UpdateExamAsync(string id, ExamRequest request, CancellationToken ct = default) => await MapExamAsync(await work.ExecuteAsync(SchoolId, async token =>
     {
         var exam = await ExamAsync(id, token);
         var type = await TypeAsync(request.TypeId, token);
@@ -56,14 +58,14 @@ public sealed class ExamService(IExamRepository repository, IExamUnitOfWork work
         if (type.Id != exam.ExamTypeId && !type.IsActive) throw new ValidationException("Choose an active exam type.");
         exam.ExamTypeId = type.Id; exam.ExamType = type; exam.Title = request.Title.Trim(); exam.StartDate = request.StartDate ?? throw new ValidationException("Start date is required."); exam.EndDate = request.EndDate;
         return exam;
-    }, ct));
-    public async Task<ExamDto> SetStatusAsync(string id, ExamStatusRequest request, CancellationToken ct = default) => ExamMapping.Exam(await work.ExecuteAsync(SchoolId, async token =>
+    }, ct), ct);
+    public async Task<ExamDto> SetStatusAsync(string id, ExamStatusRequest request, CancellationToken ct = default) => await MapExamAsync(await work.ExecuteAsync(SchoolId, async token =>
     {
         var exam = await ExamAsync(id, token);
         if (!Enum.IsDefined(request.Status) || (request.Status != exam.Status && (int)request.Status != (int)exam.Status + 1)) throw new ConflictException("Allowed transitions are DRAFT → ONGOING → PUBLISHED. Published exams cannot be reopened.");
         exam.Status = request.Status;
         return exam;
-    }, ct));
+    }, ct), ct);
     public async Task DeleteExamAsync(string id, CancellationToken ct = default) => await work.ExecuteAsync(SchoolId, async token =>
     {
         var exam = await ExamAsync(id, token);
@@ -73,7 +75,7 @@ public sealed class ExamService(IExamRepository repository, IExamUnitOfWork work
     public async Task<ExamSubjectsDto> GetSubjectsAsync(string examId, string classId, CancellationToken ct = default)
     {
         var exam = await ExamAsync(examId, ct); var cls = await ClassAsync(classId, ct);
-        return new(ExamMapping.Exam(exam), new(cls.Id, cls.Name), (await repository.ListExamSubjectsAsync(SchoolId, examId, classId, ct)).Select(ExamMapping.Subject).ToList());
+        return new(await MapExamAsync(exam, ct), new(cls.Id, cls.Name), (await repository.ListExamSubjectsAsync(SchoolId, examId, classId, ct)).Select(ExamMapping.Subject).ToList());
     }
     public async Task<AssignExamSubjectsResult> AssignSubjectsAsync(string examId, AssignExamSubjectsRequest request, CancellationToken ct = default)
     {
@@ -125,7 +127,7 @@ public sealed class ExamService(IExamRepository repository, IExamUnitOfWork work
         var subject = await SubjectAsync(examSubjectId, ct);
         var students = await repository.GetParticipantsAsync(SchoolId, subject.ExamId, subject.ClassId, ct);
         var marks = (await repository.GetMarksAsync(SchoolId, subject.ExamId, examSubjectId, ct)).ToDictionary(x => x.StudentId);
-        return new(subject.Id, ExamMapping.Exam(subject.Exam), new(subject.ClassId, subject.Class.Name), new(subject.SubjectId, subject.Subject.Name), subject.TotalMarks, subject.PassingMarks, students.Select(student => { marks.TryGetValue(student.Id, out var mark); return new ExamSheetStudentDto(student.Id, student.Name, student.RollNo, student.SectionId, student.Section.Name, mark?.MarksObtained, mark?.IsAbsent ?? false, mark?.Remarks); }).ToList());
+        return new(subject.Id, await MapExamAsync(subject.Exam, ct), new(subject.ClassId, subject.Class.Name), new(subject.SubjectId, subject.Subject.Name), subject.TotalMarks, subject.PassingMarks, students.Select(student => { marks.TryGetValue(student.Id, out var mark); return new ExamSheetStudentDto(student.Id, student.Name, student.RollNo, student.SectionId, student.Section.Name, mark?.MarksObtained, mark?.IsAbsent ?? false, mark?.Remarks); }).ToList());
     }
     public Task<EnterExamMarksResult> EnterMarksAsync(string examSubjectId, EnterExamMarksRequest request, CancellationToken ct = default) => work.ExecuteAsync(SchoolId, async token =>
     {
@@ -157,7 +159,7 @@ public sealed class ExamService(IExamRepository repository, IExamUnitOfWork work
     }, ct);
 
     private sealed record ComputedCard(ReportCardRowDto Row, IReadOnlyList<ReportSubjectDto> Subjects);
-    private async Task<List<ComputedCard>> ComputeClassAsync(Exam exam, Domain.Entities.Class cls, CancellationToken ct)
+    private async Task<List<ComputedCard>> ComputeClassAsync(Exam exam, Domain.Entities.Class cls, string? sessionName, CancellationToken ct)
     {
         var subjects = await repository.ListExamSubjectsAsync(SchoolId, exam.Id, cls.Id, ct);
         if (subjects.Count == 0) return [];
@@ -179,7 +181,7 @@ public sealed class ExamService(IExamRepository repository, IExamUnitOfWork work
             var possible = rows.Where(x => !x.IsAbsent).Sum(x => (decimal)x.TotalMarks);
             var percentage = ExamMapping.Percentage(obtained, possible);
             var info = new ExamStudentDto(student.Id, student.AdmissionNo, student.Name, student.FatherName, student.Mobile, cls.Id, cls.Name, student.SectionId, student.Section.Name, student.RollNo);
-            cards.Add(new(new(info, obtained, possible, percentage, possible == 0 ? "—" : ExamMapping.GradeName(percentage, grades), 0, rows.Count(x => x.IsAbsent), rows.Count(x => x.MarksObtained is null)), rows));
+            cards.Add(new(new(info, obtained, possible, percentage, possible == 0 ? "—" : ExamMapping.GradeName(percentage, grades), 0, rows.Count(x => x.IsAbsent), rows.Count(x => x.MarksObtained is null), sessionName), rows));
         }
         var ordered = cards.OrderByDescending(x => x.Row.Obtained).ThenBy(x => x.Row.Student.StudentId, StringComparer.Ordinal).ToList();
         var rank = 0; decimal? previous = null;
@@ -194,7 +196,8 @@ public sealed class ExamService(IExamRepository repository, IExamUnitOfWork work
     public async Task<PagedResult<ReportCardRowDto>> GetReportCardsAsync(string examId, string classId, PageQuery page, CancellationToken ct = default)
     {
         page.Validate(); var exam = await ExamAsync(examId, ct); var cls = await ClassAsync(classId, ct); Published(exam);
-        var cards = await ComputeClassAsync(exam, cls, ct);
+        var mappedExam = await MapExamAsync(exam, ct);
+        var cards = await ComputeClassAsync(exam, cls, mappedExam.SessionName, ct);
         return new(cards.Skip((page.Page - 1) * page.PageSize).Take(page.PageSize).Select(x => x.Row).ToList(), cards.Count, page.Page, page.PageSize);
     }
     public async Task<ReportCardDto> GetReportCardAsync(string examId, string studentId, CancellationToken ct = default)
@@ -205,9 +208,10 @@ public sealed class ExamService(IExamRepository repository, IExamUnitOfWork work
         var classes = await repository.GetStudentClassesAsync(SchoolId, examId, studentId, ct);
         if (classes.Count > 1) throw new ConflictException("This student's exam contains inconsistent class assignments.");
         var cls = await ClassAsync(classes.FirstOrDefault() ?? student.Section.ClassId, ct);
-        var cards = await ComputeClassAsync(exam, cls, ct);
+        var mappedExam = await MapExamAsync(exam, ct);
+        var cards = await ComputeClassAsync(exam, cls, mappedExam.SessionName, ct);
         var card = cards.SingleOrDefault(x => x.Row.Student.StudentId == studentId) ?? throw new NotFoundException("No report card exists for this student's class in this exam.");
-        return new(card.Row.Student, ExamMapping.Exam(exam), card.Subjects, new(card.Row.Obtained, card.Row.Possible, card.Row.Percentage, card.Row.Grade, card.Row.Position, cards.Count), card.Row.AbsentCount, card.Row.UnenteredCount);
+        return new(card.Row.Student, mappedExam, card.Subjects, new(card.Row.Obtained, card.Row.Possible, card.Row.Percentage, card.Row.Grade, card.Row.Position, cards.Count), card.Row.AbsentCount, card.Row.UnenteredCount, mappedExam.SessionName);
     }
     public async Task<IReadOnlyList<GradeScaleDto>> GetGradesAsync(CancellationToken ct = default) => (await repository.GetGradesAsync(SchoolId, ct)).Select(ExamMapping.Grade).ToList();
     private async Task ValidateGradeAsync(GradeScaleRequest request, string? id, CancellationToken ct)

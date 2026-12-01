@@ -28,6 +28,7 @@ public static class DemoSeeder
             await Fees.FeeDemoSeeder.SeedAsync(services, existingSchool.Id, cancellationToken);
             await AttendanceTracking.AttendanceDemoSeeder.SeedAsync(services, existingSchool.Id, cancellationToken);
             await Exams.ExamDemoSeeder.SeedAsync(services, existingSchool.Id, cancellationToken);
+            await Finance.FinanceDemoSeeder.SeedAsync(services, existingSchool.Id, cancellationToken);
             logger.LogInformation("DEMO already exists; Identity roles and principal ensured, school data unchanged.");
             return;
         }
@@ -60,6 +61,7 @@ public static class DemoSeeder
         await Fees.FeeDemoSeeder.SeedAsync(services, school.Id, cancellationToken);
         await AttendanceTracking.AttendanceDemoSeeder.SeedAsync(services, school.Id, cancellationToken);
         await Exams.ExamDemoSeeder.SeedAsync(services, school.Id, cancellationToken);
+        await Finance.FinanceDemoSeeder.SeedAsync(services, school.Id, cancellationToken);
         logger.LogInformation("Seeded DEMO: 5 classes, 10 sections, 25 subjects and 30 students.");
     }
 

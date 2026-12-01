@@ -2,6 +2,8 @@
 
 Migration `20261201154358_AddExams` adds `ExamType`, `Exam`, `ExamSubject`, `ExamMark` and `GradeScale` in the PostgreSQL `exams` schema. W1's unused exam tables remain unchanged. Application interfaces and DTOs live in Application; EF repositories, transactions, service and seeder live in Infrastructure. No packages or Identity roles were added.
 
+Finance W5 adds read-only `sessionName` to exam list/detail responses and every embedded ExamDto, report-card list rows and detailed report-card roots. A school-scoped lookup matches exam startDate to the existing AcademicSession's inclusive date range. If multiple sessions match, the latest session startDate wins, then ID breaks ties. With no matching session, the field is null; an unrelated active session is never substituted. Lists use one lookup for the page, with no new column, FK or exam migration. The seeded `Midterm 2025-26` resolves `2025-26`, so clients can display the actual session instead of a hard-coded unavailable label.
+
 ## Authentication and endpoints
 
 Every endpoint requires a bearer token and scopes identifiers to its JWT school. Reads, including report cards and marks sheets, accept any authenticated role. Writes require `SUPER_ADMIN` or `ADMIN`; legacy `PRINCIPAL` receives the same request-scoped `ADMIN` alias used by Fees and Attendance, extended to `/api/exams`. W1 authorization is unchanged. Foreign-school identifiers return 404.

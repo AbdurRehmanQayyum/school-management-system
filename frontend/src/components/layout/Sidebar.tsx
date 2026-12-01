@@ -29,7 +29,6 @@ const navigation = [
   { label: "Classes & sections", href: "/dashboard/classes", icon: School },
   { label: "Subjects", href: "/dashboard/subjects", icon: LibraryBig },
   { label: "Teachers", href: "/dashboard/teachers", icon: GraduationCap },
-  { label: "Exams", href: "/dashboard/exams", icon: ClipboardList },
   { label: "Finance", href: "/dashboard/finance", icon: Landmark },
   { label: "Homework", href: "/dashboard/homework", icon: NotebookPen },
 ];
@@ -46,7 +45,9 @@ export function Sidebar({
   const attendanceAllowed = canMarkAttendance(role);
   const item = (label: string, href: string, Icon: typeof Settings) => {
     const active =
-      href === "/dashboard" ? pathname === href : pathname.startsWith(href);
+      href === "/dashboard" || href === "/dashboard/exams"
+        ? pathname === href
+        : pathname.startsWith(href);
     return (
       <Link
         key={href}
@@ -128,6 +129,24 @@ export function Sidebar({
                       "/dashboard/attendance/" + route,
                       CalendarCheck2,
                     ),
+                  )}
+                </div>
+              </details>
+            )}
+            {nav.label === "Students" && attendanceAllowed && (
+              <details open className="py-1">
+                <summary className="flex cursor-pointer items-center gap-3 px-3 py-3 text-sm font-medium text-slate-300">
+                  <ClipboardList className="size-[19px]" />
+                  Exams
+                </summary>
+                <div className="ml-3 border-l border-white/10 pl-2">
+                  {[
+                    ["Exams", ""],
+                    ["Marks Entry", "/marks"],
+                    ["Report Cards", "/report-cards"],
+                    ["Grading", "/grading"],
+                  ].map(([label, route]) =>
+                    item(label, "/dashboard/exams" + route, ClipboardList),
                   )}
                 </div>
               </details>

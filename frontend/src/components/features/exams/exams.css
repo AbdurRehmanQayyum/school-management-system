@@ -1,0 +1,70 @@
+.exam-grid-wrapper {
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  background: white;
+}
+.exam-marks-grid {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.exam-marks-grid th,
+.exam-marks-grid td {
+  padding: 1rem;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+  vertical-align: top;
+}
+.exam-marks-grid th {
+  background: #f8fafc;
+  font-weight: 500;
+  color: #475569;
+}
+.exam-marks-grid tr:last-child td {
+  border-bottom: 0;
+}
+.exam-marks-grid td[data-label="Marks"] {
+  min-width: 12rem;
+}
+.exam-marks-grid td[data-label="Remarks"] {
+  min-width: 14rem;
+}
+.exam-marks-grid input[type="checkbox"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: #315fca;
+}
+@media (max-width: 639px) {
+  .exam-marks-grid,
+  .exam-marks-grid tbody {
+    display: block;
+    width: 100%;
+  }
+  .exam-marks-grid thead {
+    display: none;
+  }
+  .exam-marks-grid tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0.75rem;
+    border-bottom: 1px solid #cbd5e1;
+  }
+  .exam-marks-grid td {
+    display: block;
+    padding: 0.5rem;
+    border: 0;
+    min-width: 0 !important;
+  }
+  .exam-marks-grid td::before {
+    content: attr(data-label);
+    display: block;
+    font-weight: 500;
+    color: #64748b;
+    margin-bottom: 0.4rem;
+  }
+  .exam-marks-grid td[data-label="Student"],
+  .exam-marks-grid td[data-label="Remarks"] {
+    grid-column: 1 / -1;
+  }
+}

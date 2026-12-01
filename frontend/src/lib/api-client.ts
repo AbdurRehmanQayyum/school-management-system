@@ -29,6 +29,8 @@ export async function apiClient<T>(
       session.error ||
       (!path.startsWith("/fees/") &&
         !path.startsWith("/attendance/") &&
+        path !== "/exams" &&
+        !path.startsWith("/exams/") &&
         session.user.role !== "PRINCIPAL")
     )
       throw new ApiError(401, {

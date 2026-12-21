@@ -1579,6 +1579,121 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("School", (string)null);
             });
 
+        modelBuilder.Entity("SchoolManagement.Domain.Entities.SchoolWork.Announcement", b =>
+            {
+                b.Property<string>("Id")
+                    .HasColumnType("text");
+
+                b.Property<string>("Body")
+                    .IsRequired()
+                    .HasMaxLength(4000)
+                    .HasColumnType("character varying(4000)");
+
+                b.Property<string>("ClassId")
+                    .HasColumnType("text");
+
+                b.Property<DateTime>("CreatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<string>("CreatedByUserId")
+                    .HasColumnType("text");
+
+                b.Property<DateTime>("PublishedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<string>("SchoolId")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<string>("Title")
+                    .IsRequired()
+                    .HasMaxLength(200)
+                    .HasColumnType("character varying(200)");
+
+                b.Property<DateTime>("UpdatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.HasKey("Id");
+
+                b.HasIndex("ClassId");
+
+                b.HasIndex("CreatedByUserId");
+
+                b.HasIndex("SchoolId", "ClassId", "PublishedAt", "Id");
+
+                b.ToTable("Announcement", "homework");
+            });
+
+        modelBuilder.Entity("SchoolManagement.Domain.Entities.SchoolWork.Homework", b =>
+            {
+                b.Property<string>("Id")
+                    .HasColumnType("text");
+
+                b.Property<DateOnly>("AssignedDate")
+                    .HasColumnType("date");
+
+                b.Property<string>("ClassId")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<DateTime>("CreatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<string>("CreatedByUserId")
+                    .HasColumnType("text");
+
+                b.Property<string>("Description")
+                    .IsRequired()
+                    .HasMaxLength(2000)
+                    .HasColumnType("character varying(2000)");
+
+                b.Property<DateOnly>("DueDate")
+                    .HasColumnType("date");
+
+                b.Property<string>("SchoolId")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<string>("SectionId")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<string>("SubjectId")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<string>("Title")
+                    .IsRequired()
+                    .HasMaxLength(200)
+                    .HasColumnType("character varying(200)");
+
+                b.Property<DateTime>("UpdatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.HasKey("Id")
+                    .HasName("PK_Homework1");
+
+                b.HasIndex("ClassId");
+
+                b.HasIndex("CreatedByUserId");
+
+                b.HasIndex("SectionId");
+
+                b.HasIndex("SubjectId")
+                    .HasDatabaseName("IX_Homework_SubjectId1");
+
+                b.HasIndex("SchoolId", "SubjectId", "AssignedDate");
+
+                b.HasIndex("SchoolId", "ClassId", "SectionId", "AssignedDate");
+
+                b.HasIndex("SchoolId", "ClassId", "SectionId", "DueDate", "Id");
+
+                b.ToTable("Homework", "homework", t =>
+                    {
+                        t.HasCheckConstraint("CK_Homework_DueDate", "\"DueDate\" >= \"AssignedDate\"");
+                    });
+            });
+
         modelBuilder.Entity("SchoolManagement.Domain.Entities.Section", b =>
             {
                 b.Property<string>("Id")
@@ -1970,8 +2085,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("NormalizedUserName")
                     .HasDatabaseName("UserNameIndex");
 
-                b.HasIndex("StudentId")
-                    .IsUnique();
+                b.HasIndex("StudentId");
 
                 b.HasIndex("TeacherId")
                     .IsUnique();
@@ -2576,6 +2690,57 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("Teacher");
             });
 
+        modelBuilder.Entity("SchoolManagement.Domain.Entities.SchoolWork.Announcement", b =>
+            {
+                b.HasOne("SchoolManagement.Domain.Entities.Class", null)
+                    .WithMany()
+                    .HasForeignKey("ClassId")
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                b.HasOne("SchoolManagement.Infrastructure.Identity.ApplicationUser", null)
+                    .WithMany()
+                    .HasForeignKey("CreatedByUserId")
+                    .OnDelete(DeleteBehavior.SetNull);
+
+                b.HasOne("SchoolManagement.Domain.Entities.School", null)
+                    .WithMany()
+                    .HasForeignKey("SchoolId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("SchoolManagement.Domain.Entities.SchoolWork.Homework", b =>
+            {
+                b.HasOne("SchoolManagement.Domain.Entities.Class", null)
+                    .WithMany()
+                    .HasForeignKey("ClassId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("SchoolManagement.Infrastructure.Identity.ApplicationUser", null)
+                    .WithMany()
+                    .HasForeignKey("CreatedByUserId")
+                    .OnDelete(DeleteBehavior.SetNull);
+
+                b.HasOne("SchoolManagement.Domain.Entities.School", null)
+                    .WithMany()
+                    .HasForeignKey("SchoolId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("SchoolManagement.Domain.Entities.Section", null)
+                    .WithMany()
+                    .HasForeignKey("SectionId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("SchoolManagement.Domain.Entities.Subject", null)
+                    .WithMany()
+                    .HasForeignKey("SubjectId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+            });
+
         modelBuilder.Entity("SchoolManagement.Domain.Entities.Section", b =>
             {
                 b.HasOne("SchoolManagement.Domain.Entities.Class", "Class")
@@ -2709,8 +2874,8 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .IsRequired();
 
                 b.HasOne("SchoolManagement.Domain.Entities.Student", "Student")
-                    .WithOne()
-                    .HasForeignKey("SchoolManagement.Infrastructure.Identity.ApplicationUser", "StudentId")
+                    .WithMany()
+                    .HasForeignKey("StudentId")
                     .OnDelete(DeleteBehavior.SetNull);
 
                 b.HasOne("SchoolManagement.Domain.Entities.Teacher", "Teacher")

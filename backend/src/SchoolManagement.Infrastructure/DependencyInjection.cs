@@ -53,6 +53,14 @@ public static class DependencyInjection
         services.AddScoped<IFinanceRepository, FinanceRepository>();
         services.AddScoped<IFinanceUnitOfWork, FinanceUnitOfWork>();
         services.AddScoped<IFinanceService, FinanceService>();
+        services.AddScoped<IHomeworkRepository, Persistence.Repositories.SchoolWork.HomeworkRepository>();
+        services.AddScoped<IAnnouncementRepository, Persistence.Repositories.SchoolWork.AnnouncementRepository>();
+        services.AddScoped<IParentRepository, Persistence.Repositories.SchoolWork.ParentRepository>();
+        services.AddScoped<IPortalRepository, Persistence.Repositories.SchoolWork.PortalRepository>();
+        services.AddScoped<IHomeworkService, SchoolWork.HomeworkService>();
+        services.AddScoped<IAnnouncementService, SchoolWork.AnnouncementService>();
+        services.AddScoped<IParentService, ParentService>();
+        services.AddScoped<IPortalService, SchoolWork.PortalService>();
 
         // Identity core + role stores; CheckPasswordSignInAsync never issues cookies.
         services.AddIdentityCore<ApplicationUser>(options =>

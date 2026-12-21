@@ -18,9 +18,9 @@ public sealed class ApplicationUserConfiguration : IEntityTypeConfiguration<Appl
         builder.Property(x => x.MustChangePassword).HasDefaultValue(true);
         builder.Property(x => x.CreatedAt).HasDefaultValueSql("CURRENT_TIMESTAMP");
         builder.HasIndex(x => x.TeacherId).IsUnique();
-        builder.HasIndex(x => x.StudentId).IsUnique();
+        builder.HasIndex(x => x.StudentId);
         builder.HasOne(x => x.School).WithMany().HasForeignKey(x => x.SchoolId).OnDelete(DeleteBehavior.Cascade);
         builder.HasOne(x => x.Teacher).WithOne().HasForeignKey<ApplicationUser>(x => x.TeacherId).OnDelete(DeleteBehavior.SetNull);
-        builder.HasOne(x => x.Student).WithOne().HasForeignKey<ApplicationUser>(x => x.StudentId).OnDelete(DeleteBehavior.SetNull);
+        builder.HasOne(x => x.Student).WithMany().HasForeignKey(x => x.StudentId).OnDelete(DeleteBehavior.SetNull);
     }
 }

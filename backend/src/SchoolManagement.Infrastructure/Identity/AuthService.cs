@@ -28,12 +28,11 @@ public sealed class AuthService(UserManager<ApplicationUser> users, SignInManage
         var result = await signIn.CheckPasswordSignInAsync(user, request.Password, lockoutOnFailure: true);
         if (!result.Succeeded) return null;
         var roles = await users.GetRolesAsync(user);
-        // W1 continues to expose principal login only.
-        if (!roles.Contains(nameof(Role.PRINCIPAL), StringComparer.Ordinal)) return null;
+        var role = roles.Contains(nameof(Role.PARENT), StringComparer.Ordinal) ? Role.PARENT : Role.PRINCIPAL;
+        if (!roles.Contains(role.ToString(), StringComparer.Ordinal)) return null;
         user.LastLoginAt = DateTime.UtcNow;
         var update = await users.UpdateAsync(user);
         if (!update.Succeeded) return null;
-        var role = Role.PRINCIPAL;
         return new AuthResponse(tokens.Generate(new JwtUser(user.Id, user.SchoolId, role, user.UserName!)), new AuthUser(user.Id, user.UserName!, role, school!.Id, school.Name, user.MustChangePassword));
     }
 

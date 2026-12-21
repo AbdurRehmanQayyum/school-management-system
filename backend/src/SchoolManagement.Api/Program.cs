@@ -94,6 +94,7 @@ app.UseMiddleware<GlobalExceptionHandlerMiddleware>();
 if (app.Environment.IsDevelopment()) { app.UseSwagger(); app.UseSwaggerUI(); }
 app.UseCors();
 app.UseAuthentication();
+app.UseMiddleware<ParentStaffWallMiddleware>();
 app.UseAuthorization();
 app.MapControllers();
 app.Run();

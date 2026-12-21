@@ -1,4 +1,1 @@
-import { ComingSoon } from "@/components/shared/ComingSoon";
-export default function HomeworkPage() {
-  return <ComingSoon featureName="Homework" />;
-}
+export { HomeworkPage as default } from "@/components/features/homework/HomeworkPage";

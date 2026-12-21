@@ -4,6 +4,11 @@ import { z } from "zod";
 import { apiClient } from "./api-client";
 import { loginSchema } from "./validation";
 import type { AuthResponse } from "@/types/api";
+import {
+  isParentRole,
+  isStaffRole,
+  roleRedirect,
+} from "@/components/features/attendance/roles";
 
 export const { auth, signIn, signOut, handlers } = NextAuth({
   pages: { signIn: "/login" },
@@ -20,7 +25,11 @@ export const { auth, signIn, signOut, handlers } = NextAuth({
             body: parsed.data,
             public: true,
           });
-          if (response.user.role !== "PRINCIPAL" || !response.token)
+          if (
+            (!isStaffRole(response.user.role) &&
+              !isParentRole(response.user.role)) ||
+            !response.token
+          )
             return null;
           return {
             ...response.user,
@@ -73,10 +82,20 @@ export const { auth, signIn, signOut, handlers } = NextAuth({
       };
       return session;
     },
-    authorized({ auth: session }) {
-      return Boolean(
-        session?.token && !session.error && session.user.role === "PRINCIPAL",
+    authorized({ auth: session, request }) {
+      if (
+        !session?.token ||
+        session.error ||
+        (!isParentRole(session.user.role) && !isStaffRole(session.user.role))
+      )
+        return false;
+      const destination = roleRedirect(
+        session.user.role,
+        request.nextUrl.pathname,
       );
+      return destination
+        ? Response.redirect(new URL(destination, request.url))
+        : true;
     },
   },
 });

@@ -9,7 +9,8 @@ export function ReportCardSheet({
   print = false,
 }: {
   card: ReportCard;
-  school: SchoolSettings;
+  school: Pick<SchoolSettings, "name"> &
+    Partial<Pick<SchoolSettings, "code" | "address">>;
   print?: boolean;
 }) {
   return (
@@ -21,7 +22,7 @@ export function ReportCardSheet({
         <header className="exam-report-heading">
           <div>
             <h2>{school.name}</h2>
-            <p>School code: {school.code}</p>
+            {school.code && <p>School code: {school.code}</p>}
             {school.address && <p>{school.address}</p>}
           </div>
           <div>

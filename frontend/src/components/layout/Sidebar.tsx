@@ -2,7 +2,11 @@
 
 import { Fragment } from "react";
 import { useSession } from "next-auth/react";
-import { canMarkAttendance } from "@/components/features/attendance/roles";
+import {
+  canMarkAttendance,
+  canManageSchoolWork,
+  canManageParents,
+} from "@/components/features/attendance/roles";
 import { canManageFees } from "@/lib/fees/money";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -29,7 +33,6 @@ const navigation = [
   { label: "Classes & sections", href: "/dashboard/classes", icon: School },
   { label: "Subjects", href: "/dashboard/subjects", icon: LibraryBig },
   { label: "Teachers", href: "/dashboard/teachers", icon: GraduationCap },
-  { label: "Homework", href: "/dashboard/homework", icon: NotebookPen },
 ];
 export function Sidebar({
   schoolName,
@@ -172,6 +175,14 @@ export function Sidebar({
             )}
           </Fragment>
         ))}
+        {canManageSchoolWork(role) && (
+          <>
+            {item("Homework", "/dashboard/homework", NotebookPen)}
+            {item("Announcements", "/dashboard/announcements", NotebookPen)}
+          </>
+        )}
+        {canManageParents(role) &&
+          item("Parent Accounts", "/dashboard/parents", Users)}
         <div className="my-5 border-t border-white/10" />
         {item("School settings", "/dashboard/settings", Settings)}
       </nav>

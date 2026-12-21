@@ -1,5 +1,5 @@
 export type Role =
-  "SUPER_ADMIN" | "ADMIN" | "PRINCIPAL" | "TEACHER" | "STUDENT";
+  "SUPER_ADMIN" | "ADMIN" | "PRINCIPAL" | "TEACHER" | "STUDENT" | "PARENT";
 export type StudentStatus = "ACTIVE" | "LEFT";
 export interface Campus {
   id: string;

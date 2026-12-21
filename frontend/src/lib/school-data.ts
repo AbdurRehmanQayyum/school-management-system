@@ -5,6 +5,10 @@ import { redirect } from "next/navigation";
 import { auth } from "./auth";
 import { apiClient, apiListAll } from "./api-client";
 import { ApiError } from "./api-error";
+import {
+  isParentRole,
+  isStaffRole,
+} from "@/components/features/attendance/roles";
 import type {
   Campus,
   Class,
@@ -22,8 +26,9 @@ import type {
 
 export const getDashboardContext = cache(async () => {
   const session = await auth();
-  if (!session?.token || session.error || session.user.role !== "PRINCIPAL")
-    redirect("/login");
+  if (!session?.token || session.error) redirect("/login");
+  if (isParentRole(session.user.role)) redirect("/portal");
+  if (!isStaffRole(session.user.role)) redirect("/login");
   const [campuses, settings] = await Promise.all([
     apiListAll<Campus>("/campuses"),
     apiClient<SchoolSettings>("/settings"),

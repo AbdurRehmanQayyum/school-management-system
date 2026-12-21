@@ -3,7 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { signIn } from "next-auth/react";
+import { signIn, getSession } from "next-auth/react";
+import { homeForRole } from "@/components/features/attendance/roles";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Eye, EyeOff, LockKeyhole } from "lucide-react";
@@ -38,7 +39,7 @@ export function LoginForm() {
         title: "Welcome back",
         description: "Your school workspace is ready.",
       });
-      router.push("/dashboard");
+      router.push(homeForRole((await getSession())?.user.role));
       router.refresh();
     } catch {
       form.setError("root", {

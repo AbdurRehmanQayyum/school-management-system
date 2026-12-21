@@ -1,5 +1,6 @@
 import "server-only";
 import { ApiError, readProblem } from "./api-error";
+import { canUseBackendPath } from "@/components/features/attendance/roles";
 
 type QueryValue = string | number | boolean | null | undefined;
 interface ApiOptions extends Omit<RequestInit, "body"> {
@@ -24,19 +25,15 @@ export async function apiClient<T>(
   const headers = new Headers(options.headers);
   if (!options.public) {
     const session = await (await import("./auth")).auth();
-    if (
-      !session?.token ||
-      session.error ||
-      (!path.startsWith("/fees/") &&
-        !path.startsWith("/attendance/") &&
-        path !== "/exams" &&
-        !path.startsWith("/exams/") &&
-        !path.startsWith("/finance/") &&
-        session.user.role !== "PRINCIPAL")
-    )
+    if (!session?.token || session.error)
       throw new ApiError(401, {
         status: 401,
         title: "Your session has expired. Please sign in again.",
+      });
+    if (!canUseBackendPath(session.user.role, path))
+      throw new ApiError(403, {
+        status: 403,
+        title: "This account cannot access this area.",
       });
     headers.set("Authorization", `Bearer ${session.token}`);
   }

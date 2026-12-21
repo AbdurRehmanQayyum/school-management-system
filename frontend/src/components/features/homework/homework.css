@@ -1,0 +1,4 @@
+.homework-table tbody tr:has([data-overdue="true"]),
+.homework-table tbody tr:has([data-overdue="true"]) td:first-child {
+  background: var(--color-amber-50);
+}

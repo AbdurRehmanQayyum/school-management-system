@@ -1,0 +1,86 @@
+#fee-print-root .finance-profit-paper {
+  width: 194mm;
+  min-height: 281mm;
+  height: auto;
+  margin: 0 auto;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  padding: 6mm;
+  background: white;
+  box-shadow: 0 2px 15px #0002;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #111827;
+}
+#fee-print-root .finance-print-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 5mm;
+  border-bottom: 2px solid #243c64;
+  padding-bottom: 4mm;
+  margin-bottom: 5mm;
+  overflow-wrap: anywhere;
+}
+#fee-print-root .finance-print-heading > div {
+  flex: 1;
+}
+#fee-print-root .finance-print-heading > div:last-child {
+  text-align: right;
+}
+#fee-print-root .finance-print-heading h2 {
+  font-size: 20px;
+}
+#fee-print-root .finance-print-heading h3 {
+  font-size: 15px;
+}
+#fee-print-root .finance-profit-paper .finance-profit-table {
+  font-size: 11px;
+}
+#fee-print-root .finance-profit-paper .finance-profit-table th,
+#fee-print-root .finance-profit-paper .finance-profit-table td {
+  padding: 3mm 1.5mm;
+  overflow-wrap: anywhere;
+}
+#fee-print-root .finance-profit-paper .finance-profit-table span {
+  white-space: normal;
+}
+#fee-print-root .finance-profit-paper .finance-profit-table thead {
+  display: table-header-group;
+}
+#fee-print-root .finance-profit-paper .finance-profit-table tfoot {
+  display: table-row-group;
+}
+#fee-print-root .finance-profit-paper .finance-profit-table tr {
+  break-inside: avoid;
+}
+#fee-print-root .finance-print-note {
+  margin-top: 4mm;
+  color: #475569;
+}
+#fee-print-root .finance-print-signatures {
+  display: flex;
+  gap: 20mm;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 14mm;
+  break-inside: avoid;
+  text-align: center;
+}
+#fee-print-root .finance-print-signatures span {
+  flex: 1;
+  border-top: 1px solid #64748b;
+  padding-top: 2mm;
+}
+@media print {
+  @page finance-profit-loss {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+  #fee-print-root .finance-profit-paper {
+    page: finance-profit-loss;
+    margin: 0 !important;
+    box-shadow: none !important;
+  }
+}

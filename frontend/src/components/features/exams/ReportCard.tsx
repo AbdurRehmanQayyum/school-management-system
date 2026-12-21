@@ -30,7 +30,10 @@ export function ReportCardSheet({
             <p>
               {card.exam.examTypeName} · {examDate(card.exam.startDate)}
             </p>
-            <p>Session unavailable</p>
+            <p>
+              Session:{" "}
+              {card.sessionName ?? card.exam.sessionName ?? "Unavailable"}
+            </p>
           </div>
         </header>
         <dl className="exam-report-student">

@@ -29,7 +29,6 @@ const navigation = [
   { label: "Classes & sections", href: "/dashboard/classes", icon: School },
   { label: "Subjects", href: "/dashboard/subjects", icon: LibraryBig },
   { label: "Teachers", href: "/dashboard/teachers", icon: GraduationCap },
-  { label: "Finance", href: "/dashboard/finance", icon: Landmark },
   { label: "Homework", href: "/dashboard/homework", icon: NotebookPen },
 ];
 export function Sidebar({
@@ -45,7 +44,9 @@ export function Sidebar({
   const attendanceAllowed = canMarkAttendance(role);
   const item = (label: string, href: string, Icon: typeof Settings) => {
     const active =
-      href === "/dashboard" || href === "/dashboard/exams"
+      href === "/dashboard" ||
+      href === "/dashboard/exams" ||
+      href === "/dashboard/finance"
         ? pathname === href
         : pathname.startsWith(href);
     return (
@@ -147,6 +148,24 @@ export function Sidebar({
                     ["Grading", "/grading"],
                   ].map(([label, route]) =>
                     item(label, "/dashboard/exams" + route, ClipboardList),
+                  )}
+                </div>
+              </details>
+            )}
+            {nav.label === "Students" && attendanceAllowed && (
+              <details open className="py-1">
+                <summary className="flex cursor-pointer items-center gap-3 px-3 py-3 text-sm font-medium text-slate-300">
+                  <Landmark className="size-[19px]" />
+                  Finance
+                </summary>
+                <div className="ml-3 border-l border-white/10 pl-2">
+                  {[
+                    ["Summary", ""],
+                    ["Expenses", "/expenses"],
+                    ["Income", "/income"],
+                    ["Profit & Loss", "/profit-loss"],
+                  ].map(([label, route]) =>
+                    item(label, "/dashboard/finance" + route, Landmark),
                   )}
                 </div>
               </details>

@@ -8,6 +8,7 @@ export interface ExamType {
 }
 export interface Exam {
   id: string;
+  sessionName: string | null;
   examTypeId: string;
   examTypeName: string;
   title: string;
@@ -90,6 +91,7 @@ export interface ExamStudent {
   rollNo: number | null;
 }
 export interface ReportRow {
+  sessionName: string | null;
   student: ExamStudent;
   obtained: number;
   possible: number;
@@ -111,6 +113,7 @@ export interface ReportSubject {
   remarks: string | null;
 }
 export interface ReportCard {
+  sessionName: string | null;
   student: ExamStudent;
   exam: Exam;
   subjects: ReportSubject[];

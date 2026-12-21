@@ -1,0 +1,33 @@
+.finance-profit-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  text-align: left;
+}
+.finance-profit-table th,
+.finance-profit-table td {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: top;
+}
+.finance-profit-table thead th {
+  background: #f8fafc;
+  color: #475569;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.finance-profit-table tbody th {
+  font-weight: 500;
+}
+.finance-profit-table tfoot {
+  background: #eff6ff;
+  font-weight: 600;
+}
+.finance-profit-table tbody tr:hover {
+  background: #f8fafc;
+}
+.finance-profit-table tfoot th,
+.finance-profit-table tfoot td {
+  border-top: 2px solid #94a3b8;
+  border-bottom: 0;
+}

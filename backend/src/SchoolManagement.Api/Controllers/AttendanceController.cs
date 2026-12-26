@@ -8,16 +8,16 @@ namespace SchoolManagement.Api.Controllers;
 [ApiController]
 [Route("api/attendance")]
 [Authorize]
-public sealed class AttendanceController(IAttendanceService attendance) : ControllerBase
+public sealed class AttendanceController(IAttendanceService attendance, ITeacherScopeResolver scope) : ControllerBase
 {
-    [HttpPost("mark"), Authorize(Roles = "SUPER_ADMIN,ADMIN")]
-    public async Task<IActionResult> Mark(MarkAttendanceCommand command, CancellationToken ct) => Ok(await attendance.MarkAsync(command, ct));
+    [HttpPost("mark"), Authorize(Roles = "SUPER_ADMIN,ADMIN,TEACHER")]
+    public async Task<IActionResult> Mark(MarkAttendanceCommand command, CancellationToken ct) { await scope.AssertGroupAsync(command.ClassId, command.SectionId, ct); return Ok(await attendance.MarkAsync(command, ct)); }
 
     [HttpGet("sheet")]
-    public async Task<IActionResult> Sheet([FromQuery] AttendanceDayQuery query, CancellationToken ct) => Ok(await attendance.GetDaySheetAsync(query, ct));
+    public async Task<IActionResult> Sheet([FromQuery] AttendanceDayQuery query, CancellationToken ct) { await scope.AssertGroupAsync(query.ClassId, query.SectionId, ct); return Ok(await attendance.GetDaySheetAsync(query, ct)); }
 
     [HttpGet("grid")]
-    public async Task<IActionResult> Grid([FromQuery] AttendanceGridQuery query, CancellationToken ct) => Ok(await attendance.GetGridAsync(query, ct));
+    public async Task<IActionResult> Grid([FromQuery] AttendanceGridQuery query, CancellationToken ct) { await scope.AssertGroupAsync(query.ClassId, query.SectionId, ct); return Ok(await attendance.GetGridAsync(query, ct)); }
 
     [HttpGet("absentees")]
     public async Task<IActionResult> Absentees([FromQuery] AbsenteesQuery query, CancellationToken ct) => Ok(await attendance.GetAbsenteesAsync(query, ct));

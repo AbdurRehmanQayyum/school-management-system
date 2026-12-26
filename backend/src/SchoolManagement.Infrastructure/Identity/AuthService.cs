@@ -28,7 +28,7 @@ public sealed class AuthService(UserManager<ApplicationUser> users, SignInManage
         var result = await signIn.CheckPasswordSignInAsync(user, request.Password, lockoutOnFailure: true);
         if (!result.Succeeded) return null;
         var roles = await users.GetRolesAsync(user);
-        var role = roles.Contains(nameof(Role.PARENT), StringComparer.Ordinal) ? Role.PARENT : Role.PRINCIPAL;
+        var role = roles.Contains(nameof(Role.PARENT), StringComparer.Ordinal) ? Role.PARENT : roles.Contains(nameof(Role.TEACHER), StringComparer.Ordinal) ? Role.TEACHER : Role.PRINCIPAL;
         if (!roles.Contains(role.ToString(), StringComparer.Ordinal)) return null;
         user.LastLoginAt = DateTime.UtcNow;
         var update = await users.UpdateAsync(user);

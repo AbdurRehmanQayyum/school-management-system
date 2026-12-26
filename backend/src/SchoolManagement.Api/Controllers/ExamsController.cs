@@ -9,7 +9,7 @@ namespace SchoolManagement.Api.Controllers;
 [ApiController]
 [Route("api/exams")]
 [Authorize]
-public sealed class ExamsController(IExamService exams) : ControllerBase
+public sealed class ExamsController(IExamService exams, ITeacherScopeResolver scope) : ControllerBase
 {
     private const string Administrators = "SUPER_ADMIN,ADMIN";
     [HttpGet("types")]
@@ -43,9 +43,9 @@ public sealed class ExamsController(IExamService exams) : ControllerBase
     [HttpDelete("{id}/subjects/{examSubjectId}"), Authorize(Roles = Administrators)]
     public async Task<IActionResult> DeleteSubject(string id, string examSubjectId, CancellationToken ct) { await exams.DeleteSubjectAsync(id, examSubjectId, ct); return Ok(new { deleted = true }); }
     [HttpGet("{examSubjectId}/marks")]
-    public async Task<IActionResult> Sheet(string examSubjectId, CancellationToken ct) => Ok(await exams.GetMarksSheetAsync(examSubjectId, ct));
-    [HttpPost("{examSubjectId}/marks"), Authorize(Roles = Administrators)]
-    public async Task<IActionResult> Marks(string examSubjectId, EnterExamMarksRequest request, CancellationToken ct) => Ok(await exams.EnterMarksAsync(examSubjectId, request, ct));
+    public async Task<IActionResult> Sheet(string examSubjectId, CancellationToken ct) { await scope.AssertExamSubjectAsync(examSubjectId, ct); return Ok(await exams.GetMarksSheetAsync(examSubjectId, ct)); }
+    [HttpPost("{examSubjectId}/marks"), Authorize(Roles = "SUPER_ADMIN,ADMIN,TEACHER")]
+    public async Task<IActionResult> Marks(string examSubjectId, EnterExamMarksRequest request, CancellationToken ct) { await scope.AssertExamSubjectAsync(examSubjectId, ct); return Ok(await exams.EnterMarksAsync(examSubjectId, request, ct)); }
     [HttpGet("{id}/report-cards")]
     public async Task<IActionResult> Cards(string id, [FromQuery] string classId, int page = 1, int pageSize = 20, CancellationToken ct = default) => Ok(await exams.GetReportCardsAsync(id, classId, new PageQuery(page, pageSize), ct));
     [HttpGet("{id}/report-cards/{studentId}")]

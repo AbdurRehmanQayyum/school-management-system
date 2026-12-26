@@ -10,10 +10,10 @@ public sealed class AnnouncementsController(IAnnouncementService service) : Cont
 {
     [HttpGet]
     public async Task<IActionResult> List([FromQuery] AnnouncementFilter filter, CancellationToken ct) => Ok(await service.ListAsync(filter, ct));
-    [HttpPost]
+    [HttpPost, Authorize(Roles = "SUPER_ADMIN,ADMIN,PRINCIPAL")]
     public async Task<IActionResult> Create(AnnouncementRequest request, CancellationToken ct) => StatusCode(201, await service.CreateAsync(request, ct));
-    [HttpPut("{id}")]
+    [HttpPut("{id}"), Authorize(Roles = "SUPER_ADMIN,ADMIN,PRINCIPAL")]
     public async Task<IActionResult> Update(string id, AnnouncementRequest request, CancellationToken ct) => Ok(await service.UpdateAsync(id, request, ct));
-    [HttpDelete("{id}")]
+    [HttpDelete("{id}"), Authorize(Roles = "SUPER_ADMIN,ADMIN,PRINCIPAL")]
     public async Task<IActionResult> Delete(string id, CancellationToken ct) { await service.DeleteAsync(id, ct); return Ok(new { deleted = true }); }
 }

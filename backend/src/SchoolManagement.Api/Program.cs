@@ -95,6 +95,7 @@ if (app.Environment.IsDevelopment()) { app.UseSwagger(); app.UseSwaggerUI(); }
 app.UseCors();
 app.UseAuthentication();
 app.UseMiddleware<ParentStaffWallMiddleware>();
+app.UseMiddleware<TeacherStaffWallMiddleware>();
 app.UseAuthorization();
 app.MapControllers();
 app.Run();

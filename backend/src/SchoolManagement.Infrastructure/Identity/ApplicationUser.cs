@@ -16,7 +16,7 @@ public sealed class ApplicationUser : IdentityUser<string>
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
     public School? School { get; set; }
-    public Teacher? Teacher { get; set; }
+    public SchoolManagement.Domain.Entities.Teaching.Teacher? Teacher { get; set; }
     public Student? Student { get; set; }
     public ICollection<Notification> Notifications { get; private set; } = new List<Notification>();
     public ICollection<Payment> PaymentsReceived { get; private set; } = new List<Payment>();

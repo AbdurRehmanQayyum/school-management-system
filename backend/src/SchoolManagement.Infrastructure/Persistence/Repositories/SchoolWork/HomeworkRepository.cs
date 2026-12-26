@@ -2,16 +2,23 @@ using Microsoft.EntityFrameworkCore;
 using SchoolManagement.Application.DTOs;
 using SchoolManagement.Application.DTOs.Homework;
 using SchoolManagement.Application.Interfaces.Repositories;
+using SchoolManagement.Application.Interfaces.Services;
 using SchoolManagement.Domain.Entities.SchoolWork;
 using SchoolManagement.Domain.Exceptions;
 
 namespace SchoolManagement.Infrastructure.Persistence.Repositories.SchoolWork;
 
-public sealed class HomeworkRepository(AppDbContext db) : IHomeworkRepository
+public sealed class HomeworkRepository(AppDbContext db, ITeacherScopeResolver scope) : IHomeworkRepository
 {
     public async Task<PagedResult<Homework>> ListAsync(string schoolId, HomeworkFilter filter, bool dueDateOrder, CancellationToken ct)
     {
         var query = db.AssignedHomework.AsNoTracking().Where(x => x.SchoolId == schoolId);
+        var assignments = await scope.EffectiveAssignmentsAsync(ct);
+        if (assignments is not null)
+        {
+            var groups = assignments.Select(x => x.ClassId + "|" + x.SectionId).Distinct().ToArray();
+            query = query.Where(x => groups.Contains(x.ClassId + "|" + x.SectionId));
+        }
         if (filter.ClassId is not null) query = query.Where(x => x.ClassId == filter.ClassId);
         if (filter.SectionId is not null) query = query.Where(x => x.SectionId == filter.SectionId);
         if (filter.SubjectId is not null) query = query.Where(x => x.SubjectId == filter.SubjectId);

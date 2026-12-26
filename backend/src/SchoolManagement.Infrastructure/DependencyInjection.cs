@@ -61,6 +61,11 @@ public static class DependencyInjection
         services.AddScoped<IAnnouncementService, SchoolWork.AnnouncementService>();
         services.AddScoped<IParentService, ParentService>();
         services.AddScoped<IPortalService, SchoolWork.PortalService>();
+        services.AddScoped<ITeacherRepository, Persistence.Repositories.Teaching.TeacherRepository>();
+        services.AddScoped<ITeacherScopeRepository, Persistence.Repositories.Teaching.TeacherScopeRepository>();
+        services.AddScoped<ITeacherService, Teaching.TeacherService>();
+        services.AddScoped<ITeacherScopeResolver, Teaching.TeacherScopeResolver>();
+        services.AddScoped<ITeacherAccountService, TeacherAccountService>();
 
         // Identity core + role stores; CheckPasswordSignInAsync never issues cookies.
         services.AddIdentityCore<ApplicationUser>(options =>

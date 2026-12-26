@@ -43,7 +43,9 @@ export function HomeworkPage() {
       header: "Title",
       cell: (row) => (
         <div
-          data-overdue={homeworkBucket(row.dueDate) === "Overdue" ? "true" : undefined}
+          data-overdue={
+            homeworkBucket(row.dueDate) === "Overdue" ? "true" : undefined
+          }
           className={
             homeworkBucket(row.dueDate) === "Overdue"
               ? "rounded-lg bg-amber-50 p-2"

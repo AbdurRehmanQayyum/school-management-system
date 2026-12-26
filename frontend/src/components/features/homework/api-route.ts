@@ -138,9 +138,11 @@ export async function handleWorkRequest(
       result = await apiClient("/" + module + (joined ? "/" + joined : ""), {
         method: request.method,
         query,
-        body: ["GET", "DELETE"].includes(request.method)
-          ? undefined
-          : await readJson(request),
+        body:
+          ["GET", "DELETE"].includes(request.method) ||
+          (module === "parents" && !!joined)
+            ? undefined
+            : await readJson(request),
       });
     }
     return NextResponse.json(result, {

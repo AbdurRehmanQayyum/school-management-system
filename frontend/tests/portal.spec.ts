@@ -259,7 +259,7 @@ async function login(
 ) {
   await page.goto("/login");
   await page.getByLabel("School code", { exact: true }).fill(code);
-  await page.getByLabel("Username", { exact: true }).fill(username);
+  await page.getByLabel(/^Username\s*\*?$/).fill(username);
   await page.getByLabel("Password", { exact: true }).fill(password);
   await page
     .getByRole("button", { name: "Sign in to your school", exact: true })
@@ -740,9 +740,9 @@ test("portal empty states and RFC 7807 detail errors stay readable", async ({
   }
   error = true;
   await page.goto("/portal/homework");
-  await expect(page.getByRole("alert")).toContainText(
-    "Please try after the school office reconnects.",
-  );
+  await expect(
+    page.locator("#portal-content").getByRole("alert"),
+  ).toContainText("Please try after the school office reconnects.");
 });
 test("portal 401 uses the existing expired-session redirect", async ({
   page,
@@ -918,12 +918,10 @@ test.describe("W6 staff management", () => {
     await select(page, "Class", "Class One");
     await select(page, "Section", "A");
     await select(page, "Subject", "English");
-    await page.getByLabel("Title", { exact: true }).fill("W6 practice");
-    await page
-      .getByLabel("Description", { exact: true })
-      .fill("Practice ten words.");
-    await page.getByLabel("Assigned date", { exact: true }).fill("2026-12-10");
-    await page.getByLabel("Due date", { exact: true }).fill("2026-12-09");
+    await page.getByLabel(/^Title\s*\*?$/).fill("W6 practice");
+    await page.getByLabel(/^Description\s*\*?$/).fill("Practice ten words.");
+    await page.getByLabel(/^Assigned date\s*\*?$/).fill("2026-12-10");
+    await page.getByLabel(/^Due date\s*\*?$/).fill("2026-12-09");
     let writes = 0;
     page.on("request", (request) => {
       if (
@@ -941,7 +939,7 @@ test.describe("W6 staff management", () => {
       }),
     ).toBeVisible();
     expect(writes).toBe(0);
-    await page.getByLabel("Due date", { exact: true }).fill("2026-12-10");
+    await page.getByLabel(/^Due date\s*\*?$/).fill("2026-12-10");
     await page
       .getByRole("button", { name: "Save homework", exact: true })
       .click();
@@ -951,9 +949,7 @@ test.describe("W6 staff management", () => {
     await page
       .getByRole("button", { name: "Edit W6 practice", exact: true })
       .click();
-    await page
-      .getByLabel("Title", { exact: true })
-      .fill("Corrected W6 practice");
+    await page.getByLabel(/^Title\s*\*?$/).fill("Corrected W6 practice");
     await page
       .getByRole("button", { name: "Save homework", exact: true })
       .click();
@@ -985,8 +981,8 @@ test.describe("W6 staff management", () => {
     await page
       .getByRole("button", { name: "Create announcement", exact: true })
       .click();
-    await page.getByLabel("Title", { exact: true }).fill("W6 school notice");
-    await page.getByLabel("Body", { exact: true }).fill("School notice body.");
+    await page.getByLabel(/^Title\s*\*?$/).fill("W6 school notice");
+    await page.getByLabel(/^Body\s*\*?$/).fill("School notice body.");
     await page
       .getByRole("button", { name: "Save announcement", exact: true })
       .click();
@@ -1029,8 +1025,8 @@ test.describe("W6 staff management", () => {
       .click();
     await page.getByLabel("Find student by name or roll").fill("9");
     await select(page, "Linked student", "Sana W6 · Class One / A · Roll 9");
-    await page.getByLabel("Username", { exact: true }).fill("newfather");
-    await page.getByLabel("Display name", { exact: true }).fill("New Father");
+    await page.getByLabel(/^Username\s*\*?$/).fill("newfather");
+    await page.getByLabel(/^Display name\s*\*?$/).fill("New Father");
     await page
       .getByRole("dialog")
       .getByRole("button", { name: "Create parent account", exact: true })
@@ -1125,10 +1121,8 @@ test.describe("W6 staff management", () => {
       .getByRole("button", { name: "Create parent account", exact: true })
       .click();
     await select(page, "Linked student", "Sana W6 · Class One / A · Roll 9");
-    await page.getByLabel("Username", { exact: true }).fill("existing");
-    await page
-      .getByLabel("Display name", { exact: true })
-      .fill("Duplicate Parent");
+    await page.getByLabel(/^Username\s*\*?$/).fill("existing");
+    await page.getByLabel(/^Display name\s*\*?$/).fill("Duplicate Parent");
     await page
       .getByRole("dialog")
       .getByRole("button", { name: "Create parent account", exact: true })
@@ -1151,7 +1145,7 @@ test.describe("W6 staff management", () => {
         },
       });
     });
-    await page.getByLabel("Username", { exact: true }).fill("missingstudent");
+    await page.getByLabel(/^Username\s*\*?$/).fill("missingstudent");
     await page
       .getByRole("dialog")
       .getByRole("button", { name: "Create parent account", exact: true })

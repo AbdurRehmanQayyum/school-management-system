@@ -322,6 +322,9 @@ test.describe("Finance against the real backend", () => {
       .getByRole("navigation")
       .getByRole("link", { name: "Expenses", exact: true })
       .click();
+    await expect(
+      page.getByRole("heading", { name: "Expenses", exact: true }),
+    ).toBeVisible();
     await api(request, "/fees/payments", "POST", {
       studentId: feeStudentId,
       amount: 1.25,
@@ -388,6 +391,9 @@ test.describe("Finance against the real backend", () => {
       .getByRole("navigation")
       .getByRole("link", { name: "Expenses", exact: true })
       .click();
+    await expect(
+      page.getByRole("heading", { name: "Expenses", exact: true }),
+    ).toBeVisible();
     await page
       .getByRole("button", { name: "Create expense", exact: true })
       .click();
@@ -425,6 +431,9 @@ test.describe("Finance against the real backend", () => {
       .getByRole("navigation")
       .getByRole("link", { name: "Expenses", exact: true })
       .click();
+    await expect(
+      page.getByRole("heading", { name: "Expenses", exact: true }),
+    ).toBeVisible();
     let row = page.getByRole("row").filter({ hasText: created.voucherNo });
     await row.getByRole("button", { name: "Edit", exact: true }).click();
     const edit = page.getByRole("dialog", { name: "Edit expense" });
@@ -537,6 +546,7 @@ test.describe("Finance against the real backend", () => {
   }) => {
     await login(page);
     await page.goto("/dashboard/finance/income");
+    await expect(page.locator("tbody tr").first()).toBeVisible();
     await expect(
       page.getByRole("link", { name: "Fees → Payments", exact: true }),
     ).toBeVisible();
@@ -582,6 +592,7 @@ test.describe("Finance against the real backend", () => {
     await login(page);
     for (const path of ["expenses", "income"]) {
       await page.goto(`/dashboard/finance/${path}`);
+      await expect(page.locator("tbody tr").first()).toBeVisible();
       await page.getByLabel("From", { exact: true }).fill("2023-12-01");
       await page.getByLabel("To", { exact: true }).fill("2023-12-01");
       if (path === "expenses") await select(page, "Category", "Salaries");

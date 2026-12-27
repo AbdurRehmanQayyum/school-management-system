@@ -7,6 +7,7 @@ import { apiClient, apiListAll } from "./api-client";
 import { ApiError } from "./api-error";
 import {
   isParentRole,
+  isTeacherRole,
   isStaffRole,
 } from "@/components/features/attendance/roles";
 import type {
@@ -27,6 +28,7 @@ import type {
 export const getDashboardContext = cache(async () => {
   const session = await auth();
   if (!session?.token || session.error) redirect("/login");
+  if (isTeacherRole(session.user.role)) redirect("/teacher");
   if (isParentRole(session.user.role)) redirect("/portal");
   if (!isStaffRole(session.user.role)) redirect("/login");
   const [campuses, settings] = await Promise.all([

@@ -1,35 +1,33 @@
-// Add future marking roles here when the backend authorizes them.
-export function canMarkAttendance(role: string | null | undefined) {
-  return ["SUPER_ADMIN", "ADMIN", "PRINCIPAL"].includes(role ?? "");
-}
-export function canViewAttendance(role: string | null | undefined) {
-  return Boolean(role) && !isParentRole(role);
-}
-
-export function isParentRole(role: string | null | undefined) {
-  return role === "PARENT";
-}
-export function isStaffRole(role: string | null | undefined) {
-  return ["SUPER_ADMIN", "ADMIN", "PRINCIPAL", "TEACHER"].includes(role ?? "");
-}
-export function canManageSchoolWork(role: string | null | undefined) {
-  return isStaffRole(role);
-}
-export function canManageParents(role: string | null | undefined) {
-  return ["SUPER_ADMIN", "ADMIN"].includes(role ?? "");
-}
-export function homeForRole(role: string | null | undefined) {
-  return isParentRole(role) ? "/portal" : "/dashboard";
-}
+export const isTeacherRole = (role: string | null | undefined) =>
+  role === "TEACHER";
+export const isParentRole = (role: string | null | undefined) =>
+  role === "PARENT";
+export const isStaffRole = (role: string | null | undefined) =>
+  ["SUPER_ADMIN", "ADMIN", "PRINCIPAL"].includes(role ?? "");
+export const canMarkAttendance = isStaffRole;
+export const canViewAttendance = (role: string | null | undefined) =>
+  Boolean(role) && !isParentRole(role);
+export const canManageSchoolWork = (role: string | null | undefined) =>
+  isStaffRole(role) || isTeacherRole(role);
+export const canManageParents = (role: string | null | undefined) =>
+  ["SUPER_ADMIN", "ADMIN"].includes(role ?? "");
+export const canManageTeacherAccounts = canManageParents;
+export const homeForRole = (role: string | null | undefined) =>
+  isTeacherRole(role)
+    ? "/teacher"
+    : isParentRole(role)
+      ? "/portal"
+      : "/dashboard";
 export function roleRedirect(
   role: string | null | undefined,
   pathname: string,
 ) {
-  const dashboard =
-    pathname === "/dashboard" || pathname.startsWith("/dashboard/");
-  const portal = pathname === "/portal" || pathname.startsWith("/portal/");
-  if (isParentRole(role) && dashboard) return "/portal";
-  if (isStaffRole(role) && portal) return "/dashboard";
+  const areas = ["/dashboard", "/portal", "/teacher"];
+  const area = areas.find(
+    (p) => pathname === p || pathname.startsWith(p + "/"),
+  );
+  const home = homeForRole(role);
+  if (area && area !== home) return home;
 }
 export function canUseBackendPath(
   role: string | null | undefined,
@@ -37,8 +35,30 @@ export function canUseBackendPath(
 ) {
   const portal = path.startsWith("/portal/");
   if (isParentRole(role)) return portal || path === "/auth/me";
-  if (!isStaffRole(role) || portal) return false;
+  if (isTeacherRole(role))
+    return (
+      path === "/auth/me" ||
+      path === "/teachers/me" ||
+      path === "/teachers/me/students" ||
+      /^\/attendance\/(sheet|grid|mark)$/.test(path) ||
+      /^\/exams\/[A-Za-z0-9_-]+\/marks$/.test(path) ||
+      /^\/homework(?:\/[A-Za-z0-9_-]+)?$/.test(path) ||
+      path === "/announcements"
+    );
+  if (
+    !isStaffRole(role) ||
+    portal ||
+    path === "/teachers/me" ||
+    path === "/teachers/me/students"
+  )
+    return false;
   if (path === "/parents" || path.startsWith("/parents/"))
     return canManageParents(role);
+  if (
+    /^\/teachers\/[^/]+\/(account|reset-password|activate|deactivate)$/.test(
+      path,
+    )
+  )
+    return canManageTeacherAccounts(role);
   return true;
 }

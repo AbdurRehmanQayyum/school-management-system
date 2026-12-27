@@ -6,6 +6,7 @@ import { loginSchema } from "./validation";
 import type { AuthResponse } from "@/types/api";
 import {
   isParentRole,
+  isTeacherRole,
   isStaffRole,
   roleRedirect,
 } from "@/components/features/attendance/roles";
@@ -27,7 +28,8 @@ export const { auth, signIn, signOut, handlers } = NextAuth({
           });
           if (
             (!isStaffRole(response.user.role) &&
-              !isParentRole(response.user.role)) ||
+              !isParentRole(response.user.role) &&
+              !isTeacherRole(response.user.role)) ||
             !response.token
           )
             return null;
@@ -86,7 +88,9 @@ export const { auth, signIn, signOut, handlers } = NextAuth({
       if (
         !session?.token ||
         session.error ||
-        (!isParentRole(session.user.role) && !isStaffRole(session.user.role))
+        (!isParentRole(session.user.role) &&
+          !isStaffRole(session.user.role) &&
+          !isTeacherRole(session.user.role))
       )
         return false;
       const destination = roleRedirect(

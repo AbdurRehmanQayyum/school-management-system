@@ -404,6 +404,11 @@ function GenerateBillsDialog({ onClose }: { onClose: () => void }) {
         >
           <Input id="generate-due" type="date" {...form.register("dueDate")} />
         </FormField>
+        {mutation.isPending && (
+          <p role="status" className="mutation-progress">
+            Generating bills…
+          </p>
+        )}
         <div className="flex justify-end gap-3">
           <Button
             type="button"

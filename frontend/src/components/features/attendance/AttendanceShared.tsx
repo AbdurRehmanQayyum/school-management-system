@@ -3,7 +3,8 @@ import { useEffect, useState, type ReactNode } from "react";
 import { useSession } from "next-auth/react";
 import { SelectField } from "@/components/shared/SelectField";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
+import { StatusBadge as SharedStatusBadge } from "@/components/shared/StatusBadge";
+import { statusTone } from "@/components/shared/status";
 import {
   Dialog,
   DialogContent,
@@ -187,9 +188,9 @@ export function MonthYearFields({
 }
 export function StatusChip({ status }: { status: AttendanceStatus | null }) {
   return status ? (
-    <Badge variant="outline" className={statusInfo[status].color}>
+    <SharedStatusBadge status={status}>
       {statusInfo[status].label}
-    </Badge>
+    </SharedStatusBadge>
   ) : (
     <span className="text-muted-foreground">Unmarked</span>
   );
@@ -226,7 +227,7 @@ export function TotalsCards({
       {statusOrder.map((status) => (
         <div
           key={status}
-          className={`rounded-xl border p-4 ${statusInfo[status].color}`}
+          className={`rounded-xl border p-4 ${statusTone(status)}`}
         >
           <p className="text-sm">{statusInfo[status].label}</p>
           <p className="mt-1 text-2xl font-semibold">

@@ -1,4 +1,5 @@
 "use client";
+import { StatusBadge as SharedStatusBadge } from "@/components/shared/StatusBadge";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -152,7 +153,9 @@ export function StudentTable() {
                     <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#edf3ff] text-xs font-semibold text-primary">
                       {initials(student.name)}
                     </span>
-                    <span className="font-semibold">{student.name}</span>
+                    <span className="font-semibold" title={student.name}>
+                      {student.name}
+                    </span>
                   </Link>
                 ),
               },
@@ -186,16 +189,9 @@ export function StudentTable() {
                 id: "status",
                 header: "Status",
                 cell: (student) => (
-                  <Badge
-                    className={
-                      student.status === "ACTIVE"
-                        ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                        : "border-slate-200 bg-slate-100 text-slate-600"
-                    }
-                    variant="outline"
-                  >
+                  <SharedStatusBadge status={student.status}>
                     {student.status === "ACTIVE" ? "Active" : "Left"}
-                  </Badge>
+                  </SharedStatusBadge>
                 ),
               },
               {

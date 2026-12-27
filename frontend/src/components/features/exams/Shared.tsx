@@ -4,7 +4,7 @@ import { useSession } from "next-auth/react";
 import { LockKeyhole } from "lucide-react";
 import { canMarkAttendance } from "@/components/features/attendance/roles";
 import { useAttendanceClasses } from "@/components/features/attendance/data";
-import { Badge } from "@/components/ui/badge";
+import { StatusBadge as SharedStatusBadge } from "@/components/shared/StatusBadge";
 import { SelectField } from "@/components/shared/SelectField";
 import { ErrorState } from "@/components/shared/ErrorState";
 import {
@@ -14,34 +14,16 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-import { gradeColor } from "./format";
 import { useExam, useExamOptions } from "./data";
 import type { ExamStatus } from "@/types/exams";
 import "./exams.css";
 export const useCanManageExams = () =>
   canMarkAttendance(useSession().data?.user.role);
 export function GradeChip({ grade }: { grade: string }) {
-  return (
-    <Badge variant="outline" className={gradeColor(grade)}>
-      {grade}
-    </Badge>
-  );
+  return <SharedStatusBadge status={grade}>{grade}</SharedStatusBadge>;
 }
 export function ExamStatusChip({ status }: { status: ExamStatus }) {
-  return (
-    <Badge
-      variant="outline"
-      className={
-        {
-          DRAFT: "border-slate-200 bg-slate-100 text-slate-700",
-          ONGOING: "border-amber-200 bg-amber-50 text-amber-900",
-          PUBLISHED: "border-emerald-200 bg-emerald-50 text-emerald-800",
-        }[status]
-      }
-    >
-      {status}
-    </Badge>
-  );
+  return <SharedStatusBadge status={status}>{status}</SharedStatusBadge>;
 }
 export function LockedBanner() {
   return (
@@ -79,9 +61,12 @@ export function ExamDialog({
 }
 export function FilterBox({ children }: { children: ReactNode }) {
   return (
-    <div className="mb-6 grid gap-4 rounded-xl border bg-white p-4 sm:grid-cols-2 lg:grid-cols-3">
-      {children}
-    </div>
+    <details open className="mb-6 rounded-xl border bg-card p-4">
+      <summary className="mb-3 min-h-11 cursor-pointer text-sm font-medium md:hidden">
+        Filters
+      </summary>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{children}</div>
+    </details>
   );
 }
 export function useExamScope(initialExamId = "") {

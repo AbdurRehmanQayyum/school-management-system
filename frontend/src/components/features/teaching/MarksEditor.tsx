@@ -317,8 +317,12 @@ export function MarksEditor({
       </div>
       {editable && rows.length > 0 && (
         <div className="mt-5 flex flex-wrap items-center gap-3">
-          <Button type="submit" disabled={pending || issues.some(Boolean)}>
-            {pending ? "Saving…" : "Save marks"}
+          <Button
+            type="submit"
+            disabled={pending || issues.some(Boolean)}
+            loading={pending}
+          >
+            {"Save marks"}
           </Button>
           <Button
             type="button"

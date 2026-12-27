@@ -107,7 +107,9 @@ export function SubjectTable() {
                       <span className="rounded-xl bg-secondary p-2.5 text-primary">
                         <BookOpen className="size-5" />
                       </span>
-                      <span className="font-medium">{row.name}</span>
+                      <span className="font-medium" title={row.name}>
+                        {row.name}
+                      </span>
                     </div>
                   ),
                 },

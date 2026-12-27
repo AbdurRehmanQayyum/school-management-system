@@ -1,4 +1,3 @@
-import { LoaderCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export function SubmitButton({
@@ -14,11 +13,11 @@ export function SubmitButton({
     <Button
       type="submit"
       disabled={pending}
+      loading={pending}
       aria-busy={pending}
       className={className}
     >
-      {pending && <LoaderCircle className="size-4 animate-spin" />}
-      {pending ? "Please wait…" : children}
+      {children}
     </Button>
   );
 }

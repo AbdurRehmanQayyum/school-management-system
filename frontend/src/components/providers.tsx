@@ -4,6 +4,7 @@ import { useState, type ReactNode } from "react";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { SessionProvider } from "next-auth/react";
 import type { Session } from "next-auth";
+import { InstallProvider } from "@/components/pwa/InstallApp";
 import { Toaster } from "@/components/ui/sonner";
 import { makeQueryClient } from "@/lib/queries";
 
@@ -16,9 +17,11 @@ export function Providers({
 }) {
   return (
     <SessionProvider session={session}>
-      <QueryProvider key={session?.user.id ?? "public"}>
-        {children}
-      </QueryProvider>
+      <InstallProvider>
+        <QueryProvider key={session?.user.id ?? "public"}>
+          {children}
+        </QueryProvider>
+      </InstallProvider>
     </SessionProvider>
   );
 }

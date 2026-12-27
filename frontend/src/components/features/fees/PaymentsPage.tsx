@@ -385,8 +385,12 @@ function PaymentForm({
         >
           Cancel
         </Button>
-        <Button type="submit" disabled={mutation.isPending || !bills.length}>
-          {mutation.isPending ? "Recording?" : "Record payment"}
+        <Button
+          type="submit"
+          disabled={mutation.isPending || !bills.length}
+          loading={mutation.isPending}
+        >
+          {"Record payment"}
         </Button>
       </div>
     </form>

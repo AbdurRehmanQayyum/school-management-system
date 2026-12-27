@@ -66,7 +66,9 @@ export function ClassTable() {
                     <span className="rounded-xl bg-secondary p-2.5 text-primary">
                       <School className="size-5" />
                     </span>
-                    <span className="font-semibold">{row.name}</span>
+                    <span className="font-semibold" title={row.name}>
+                      {row.name}
+                    </span>
                   </div>
                 ),
               },

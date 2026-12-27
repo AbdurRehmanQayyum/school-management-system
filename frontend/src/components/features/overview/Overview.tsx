@@ -44,14 +44,14 @@ export function Overview({ username }: { username: string }) {
       value: data?.activeStudents,
       icon: Users,
       note: "Learning, growing, belonging",
-      color: "bg-blue-50 text-blue-600",
+      color: "bg-secondary text-primary",
     },
     {
       label: "Classes",
       value: data?.classes.length,
       icon: School,
       note: "Spaces for every stage",
-      color: "bg-violet-50 text-violet-600",
+      color: "bg-secondary text-primary",
     },
     {
       label: "Sections",
@@ -88,7 +88,7 @@ export function Overview({ username }: { username: string }) {
         className="mb-7 grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
       >
         {stats.map((stat) => (
-          <Card key={stat.label} className="gap-4 py-5 shadow-xs">
+          <Card key={stat.label} className="stat-card gap-4 py-5 shadow-xs">
             <CardContent className="px-5">
               <div className="flex items-center justify-between">
                 <p className="text-sm font-medium text-muted-foreground">
@@ -99,14 +99,21 @@ export function Overview({ username }: { username: string }) {
                 </span>
               </div>
               <p className="mt-3 text-3xl font-semibold tracking-tight tabular-nums">
-                {stat.value ?? "—"}
+                {query.isPending ? (
+                  <span
+                    className="block h-9 w-24 animate-pulse rounded bg-muted"
+                    aria-label="Loading statistic"
+                  />
+                ) : (
+                  (stat.value ?? "—")
+                )}
               </p>
               <p className="mt-2 text-xs text-muted-foreground">{stat.note}</p>
             </CardContent>
           </Card>
         ))}
       </section>
-      <section className="mb-7 overflow-hidden rounded-2xl border border-blue-100 bg-[#eaf1ff] px-6 py-7 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:px-8">
+      <section className="mb-7 overflow-hidden rounded-2xl border border-border bg-accent px-6 py-7 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:px-8">
         <div className="max-w-xl">
           <p className="mb-2 flex items-center gap-2 text-sm font-medium text-primary">
             <Sprout className="size-4" />
@@ -115,7 +122,7 @@ export function Overview({ username }: { username: string }) {
           <h2 className="text-xl font-semibold tracking-tight">
             A well-organized school makes room for more.
           </h2>
-          <p className="mt-2 text-sm leading-6 text-[#526a91]">
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">
             Keep your classes connected and student records close, so you can
             focus on the people behind the numbers.
           </p>
@@ -123,7 +130,7 @@ export function Overview({ username }: { username: string }) {
         <Button
           asChild
           variant="outline"
-          className="mt-5 shrink-0 border-blue-200 bg-white sm:mt-0"
+          className="mt-5 shrink-0 border-border bg-white sm:mt-0"
         >
           <Link href="/dashboard/classes">
             <Plus className="size-4" />
@@ -174,7 +181,9 @@ export function Overview({ username }: { username: string }) {
                         <School className="size-5" />
                       </span>
                       <div>
-                        <p className="text-sm font-semibold">{item.name}</p>
+                        <p className="text-sm font-semibold" title={item.name}>
+                          {item.name}
+                        </p>
                         <p className="mt-1 text-xs text-muted-foreground">
                           {item.sectionCount} sections · Level {item.level}
                         </p>
@@ -228,11 +237,14 @@ export function Overview({ username }: { username: string }) {
                     className="flex items-center justify-between gap-4 px-6 py-4 transition-colors hover:bg-slate-50"
                   >
                     <div className="flex min-w-0 items-center gap-3">
-                      <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-blue-50 text-xs font-semibold text-primary">
+                      <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary text-xs font-semibold text-primary">
                         {initials(student.name)}
                       </span>
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-semibold">
+                        <p
+                          className="truncate text-sm font-semibold"
+                          title={student.name}
+                        >
                           {student.name}
                         </p>
                         <p className="mt-1 text-xs text-muted-foreground">

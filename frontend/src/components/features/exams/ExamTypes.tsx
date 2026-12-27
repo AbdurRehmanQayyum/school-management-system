@@ -132,6 +132,7 @@ export function ExamTypes({ onClose }: { onClose: () => void }) {
                         toast.success("Type status updated");
                       } catch {}
                     }}
+                    loading={write.isPending}
                   >
                     {type.isActive ? "Deactivate" : "Activate"}
                   </Button>

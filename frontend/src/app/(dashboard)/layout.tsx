@@ -20,6 +20,7 @@ export default async function DashboardLayout({
         campusId={campusId}
         username={session.user.username}
         schoolName={settings.name}
+        schoolCode={settings.code}
       >
         {children}
       </AppShell>

@@ -122,7 +122,7 @@ export default function SummaryPage() {
       {query.error ? (
         <ErrorState error={query.error} retry={() => void query.refetch()} />
       ) : query.isPending ? (
-        <LoadingSkeleton />
+        <LoadingSkeleton variant="cards" />
       ) : (
         report && (
           <>
@@ -140,7 +140,7 @@ export default function SummaryPage() {
                 <section
                   key={card.label}
                   aria-label={card.label}
-                  className={`min-w-0 rounded-xl border p-5 ${card.label === "Net" && card.value < 0 ? "border-red-200 bg-red-50" : "bg-white"}`}
+                  className={`stat-card min-w-0 rounded-xl border p-5 ${card.label === "Net" && card.value < 0 ? "border-red-200 bg-red-50" : "bg-white"}`}
                 >
                   <h2 className="mb-3 text-sm font-medium text-muted-foreground">
                     {card.label}

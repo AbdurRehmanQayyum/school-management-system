@@ -1,4 +1,5 @@
 "use client";
+import { statusTone } from "@/components/shared/status";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/shared/PageHeader";
@@ -89,7 +90,7 @@ export function MonthlyGridPage() {
             {statusOrder.map((status) => (
               <span
                 key={status}
-                className={`rounded-md border px-2 py-1 ${statusInfo[status].color}`}
+                className={`rounded-md border px-2 py-1 ${statusTone(status)}`}
               >
                 {statusInfo[status].short} · {statusInfo[status].label}
               </span>

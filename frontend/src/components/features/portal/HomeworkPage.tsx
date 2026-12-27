@@ -118,7 +118,7 @@ export function PortalHomeworkPage() {
                             className={cn(
                               "group rounded-2xl border bg-card",
                               bucket === "Overdue" &&
-                                "border-amber-200 bg-amber-50/50",
+                                "border-red-200 bg-red-50/50",
                             )}
                           >
                             <summary className="min-h-11 cursor-pointer list-none p-5 [&::-webkit-details-marker]:hidden">

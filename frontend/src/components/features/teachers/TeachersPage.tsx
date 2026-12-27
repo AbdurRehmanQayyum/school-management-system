@@ -1,4 +1,6 @@
 "use client";
+import { StatusBadge as SharedStatusBadge } from "@/components/shared/StatusBadge";
+
 import { useState } from "react";
 import { useSession } from "next-auth/react";
 import { toast } from "sonner";
@@ -53,31 +55,36 @@ function Teachers({ role }: { role: string }) {
           </Button>
         }
       />
-      <div className="mb-6 flex flex-wrap gap-4">
-        <Input
-          aria-label="Search teachers"
-          placeholder="Search by name"
-          className="sm:max-w-xs"
-          value={search}
-          onChange={(e) => {
-            setSearch(e.target.value);
-            setPage(1);
-          }}
-        />
-        <SelectField
-          label="Teacher activity"
-          value={active}
-          onChange={(v) => {
-            setActive(v);
-            setPage(1);
-          }}
-          options={[
-            { value: "ALL", label: "All teachers" },
-            { value: "true", label: "Active" },
-            { value: "false", label: "Inactive" },
-          ]}
-        />
-      </div>
+      <details open className="mb-6 rounded-xl border bg-card p-4">
+        <summary className="mb-3 min-h-11 cursor-pointer text-sm font-medium md:hidden">
+          Filters
+        </summary>
+        <div className="flex flex-wrap gap-4">
+          <Input
+            aria-label="Search teachers"
+            placeholder="Search by name"
+            className="sm:max-w-xs"
+            value={search}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setPage(1);
+            }}
+          />
+          <SelectField
+            label="Teacher activity"
+            value={active}
+            onChange={(v) => {
+              setActive(v);
+              setPage(1);
+            }}
+            options={[
+              { value: "ALL", label: "All teachers" },
+              { value: "true", label: "Active" },
+              { value: "false", label: "Inactive" },
+            ]}
+          />
+        </div>
+      </details>
       {query.error ? (
         <ErrorState error={query.error} retry={() => void query.refetch()} />
       ) : (
@@ -90,7 +97,7 @@ function Teachers({ role }: { role: string }) {
             {
               id: "name",
               header: "Name",
-              cell: (t) => <strong>{t.name}</strong>,
+              cell: (t) => <strong title={t.name}>{t.name}</strong>,
             },
             {
               id: "designation",
@@ -108,9 +115,9 @@ function Teachers({ role }: { role: string }) {
               id: "active",
               header: "Active",
               cell: (t) => (
-                <Badge variant={t.isActive ? "secondary" : "outline"}>
+                <SharedStatusBadge status={t.isActive ? "ACTIVE" : "INACTIVE"}>
                   {t.isActive ? "Active" : "Inactive"}
-                </Badge>
+                </SharedStatusBadge>
               ),
             },
             {

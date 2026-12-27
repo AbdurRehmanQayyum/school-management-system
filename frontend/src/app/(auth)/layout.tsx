@@ -8,7 +8,7 @@ export default function AuthLayout({
 }) {
   return (
     <main className="grid min-h-screen flex-1 lg:grid-cols-[0.92fr_1.08fr]">
-      <section className="auth-pattern relative hidden overflow-hidden bg-[#132747] px-12 py-10 text-white lg:flex lg:flex-col">
+      <section className="auth-pattern relative hidden overflow-hidden bg-[#064e3b] px-12 py-10 text-white lg:flex lg:flex-col">
         <Link
           href="/login"
           className="flex w-fit items-center gap-3 text-xl font-semibold tracking-tight"
@@ -19,21 +19,21 @@ export default function AuthLayout({
           SchoolDesk
         </Link>
         <div className="relative z-10 my-auto max-w-lg py-16">
-          <p className="mb-6 flex items-center gap-2 text-sm font-medium text-blue-200">
+          <p className="mb-6 flex items-center gap-2 text-sm font-medium text-emerald-200">
             <Sparkles className="size-4" />
             Built around your school day
           </p>
           <h2 className="text-5xl font-semibold leading-[1.15] tracking-tight">
             A little less admin.
             <br />
-            <span className="text-[#93b6ff]">A lot more possibility.</span>
+            <span className="text-[#6ee7b7]">A lot more possibility.</span>
           </h2>
           <p className="mt-7 max-w-md text-lg leading-8 text-slate-300">
             Bring your campuses, classrooms and students together in one
             thoughtful workspace.
           </p>
           <div className="mt-12 rounded-2xl border border-white/10 bg-white/[0.05] p-6">
-            <div className="mb-4 flex size-11 items-center justify-center rounded-xl bg-blue-400/15 text-blue-200">
+            <div className="mb-4 flex size-11 items-center justify-center rounded-xl bg-emerald-400/15 text-emerald-200">
               <GraduationCap className="size-6" />
             </div>
             <p className="text-lg font-medium">
@@ -57,7 +57,7 @@ export default function AuthLayout({
       <section className="flex flex-col bg-white px-5 py-8 sm:px-12">
         <Link
           href="/login"
-          className="mb-8 flex items-center gap-2 text-xl font-semibold text-[#132747] lg:hidden"
+          className="mb-8 flex items-center gap-2 text-xl font-semibold text-[#064e3b] lg:hidden"
         >
           <BookOpen className="size-7 text-primary" />
           SchoolDesk

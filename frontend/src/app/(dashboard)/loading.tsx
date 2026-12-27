@@ -1,5 +1,5 @@
-import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
-
+import React from "react";
+import { WorkspaceSkeleton } from "@/components/shared/LoadingSkeleton";
 export default function Loading() {
-  return <LoadingSkeleton rows={6} />;
+  return <WorkspaceSkeleton />;
 }

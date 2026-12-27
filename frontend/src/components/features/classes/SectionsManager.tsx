@@ -136,7 +136,11 @@ export function SectionsManager({
                   className="h-11"
                   {...form.register("name")}
                 />
-                <Button type="submit" disabled={mutation.isPending}>
+                <Button
+                  type="submit"
+                  disabled={mutation.isPending}
+                  loading={mutation.isPending}
+                >
                   {!editing && <Plus className="size-4" />}
                   {mutation.isPending
                     ? "Saving…"

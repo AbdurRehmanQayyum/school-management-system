@@ -84,6 +84,7 @@ export default function ReportCardsPage({
             variant="outline"
             disabled={!published || !cards.data?.total || !school.data || busy}
             onClick={() => setConfirmAll(true)}
+            loading={busy}
           >
             Print all
           </Button>
@@ -101,6 +102,11 @@ export default function ReportCardsPage({
         />
       </FilterBox>
       <ScopeError scope={scope} />
+      {busy && (
+        <p role="status" className="mutation-progress mb-5">
+          Preparing report cards…
+        </p>
+      )}
       {!scope.error &&
         (scope.exams.isPending ||
         scope.classes.isPending ||
@@ -201,6 +207,7 @@ export default function ReportCardsPage({
                       variant="outline"
                       disabled={busy || !school.data}
                       onClick={() => void preparePrint(row.student.studentId)}
+                      loading={busy}
                     >
                       Print
                     </Button>
@@ -241,6 +248,7 @@ export default function ReportCardsPage({
                   setPrintCards([detail.data!]);
                   setStudentId("");
                 }}
+                loading={busy}
               >
                 Print report card
               </Button>

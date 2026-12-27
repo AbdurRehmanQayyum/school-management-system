@@ -40,7 +40,7 @@ export function CampusSwitcher() {
     }
   }
   return (
-    <div className="flex min-w-0 items-center gap-2.5">
+    <div className="flex min-w-0 max-w-full items-center gap-2.5">
       <span className="hidden rounded-lg bg-secondary p-2 text-primary sm:block">
         <Building2 className="size-4" />
       </span>
@@ -55,7 +55,7 @@ export function CampusSwitcher() {
         >
           <SelectTrigger
             aria-label="Active campus"
-            className="h-8 w-[150px] max-w-full border-0 bg-transparent p-0 font-medium shadow-none sm:w-[200px]"
+            className="h-8 w-[130px] max-w-full border-0 bg-transparent p-0 font-medium shadow-none sm:w-[200px]"
           >
             <SelectValue placeholder="No campus available" />
           </SelectTrigger>

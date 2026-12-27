@@ -6,6 +6,7 @@ import {
   GraduationCap,
   ArrowUpRight,
 } from "lucide-react";
+import { StatusBadge } from "@/components/shared/StatusBadge";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import {
@@ -26,7 +27,7 @@ export function PortalOverviewPage() {
         title="Your child's school day"
         description="A little clarity on attendance, fees and learning — all in one place."
       />
-      <PortalState query={overview}>
+      <PortalState query={overview} variant="cards">
         {(view) => (
           <>
             <section
@@ -34,11 +35,14 @@ export function PortalOverviewPage() {
               className="mb-6 rounded-2xl border bg-card p-5 sm:p-7"
             >
               <div className="flex flex-wrap items-start justify-between gap-4">
-                <div>
+                <div className="min-w-0 flex-1">
                   <p className="mb-2 text-sm font-medium text-primary">
                     Student overview
                   </p>
-                  <h2 className="text-2xl font-semibold">
+                  <h2
+                    className="max-w-full truncate text-lg font-semibold"
+                    title={view.student.name}
+                  >
                     {view.student.name}
                   </h2>
                   <p className="mt-2 text-muted-foreground">
@@ -125,9 +129,9 @@ export function PortalOverviewPage() {
                     <strong className="text-2xl">
                       {view.latestReportCard.percentage}%
                     </strong>
-                    <Badge variant="secondary">
+                    <StatusBadge status={view.latestReportCard.grade}>
                       {view.latestReportCard.grade}
-                    </Badge>
+                    </StatusBadge>
                   </div>
                   <p className="mt-2 text-xs text-muted-foreground">
                     {ordinal(view.latestReportCard.position)} of{" "}

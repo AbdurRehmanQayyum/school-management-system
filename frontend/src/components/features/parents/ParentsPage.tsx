@@ -1,4 +1,6 @@
 "use client";
+import { StatusBadge as SharedStatusBadge } from "@/components/shared/StatusBadge";
+
 import { useState } from "react";
 import { useSession } from "next-auth/react";
 import { toast } from "sonner";
@@ -68,9 +70,9 @@ export function ParentsPage() {
       id: "active",
       header: "Status",
       cell: (row) => (
-        <Badge variant={row.isActive ? "secondary" : "outline"}>
+        <SharedStatusBadge status={row.isActive ? "ACTIVE" : "INACTIVE"}>
           {row.isActive ? "Active" : "Inactive"}
-        </Badge>
+        </SharedStatusBadge>
       ),
     },
     {

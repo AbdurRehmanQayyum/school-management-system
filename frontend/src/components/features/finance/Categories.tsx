@@ -1,4 +1,6 @@
 "use client";
+import { StatusBadge as SharedStatusBadge } from "@/components/shared/StatusBadge";
+
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -122,9 +124,11 @@ export function Categories({ onClose }: { onClose: () => void }) {
               id: "active",
               header: "Status",
               cell: (row) => (
-                <Badge variant="outline">
+                <SharedStatusBadge
+                  status={row.isActive ? "ACTIVE" : "INACTIVE"}
+                >
                   {row.isActive ? "Active" : "Inactive"}
-                </Badge>
+                </SharedStatusBadge>
               ),
             },
             {
@@ -153,6 +157,7 @@ export function Categories({ onClose }: { onClose: () => void }) {
                         toast.success("Category status updated");
                       } catch {}
                     }}
+                    loading={write.isPending}
                   >
                     {row.isActive ? "Deactivate" : "Activate"}
                   </Button>

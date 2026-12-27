@@ -1,6 +1,7 @@
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
+import { LoaderCircle } from "lucide-react";
 import { Slot } from "radix-ui";
 
 const buttonVariants = cva(
@@ -42,21 +43,58 @@ function Button({
   variant = "default",
   size = "default",
   asChild = false,
+  loading,
+  children,
   ...props
 }: React.ComponentProps<"button"> &
   VariantProps<typeof buttonVariants> & {
     asChild?: boolean;
+    loading?: boolean;
   }) {
-  const Comp = asChild ? Slot.Root : "button";
-
+  const Comp = asChild ? Slot.Root : "button",
+    iconOnly = size?.startsWith("icon") ?? false,
+    withLoadingSlot = loading !== undefined && !asChild;
   return (
     <Comp
       data-slot="button"
       data-variant={variant}
       data-size={size}
-      className={cn(buttonVariants({ variant, size, className }))}
+      className={cn(
+        buttonVariants({ variant, size, className }),
+        withLoadingSlot && "relative",
+        withLoadingSlot && !iconOnly && "pl-10 has-[>svg]:pl-10",
+      )}
       {...props}
-    />
+      disabled={props.disabled || loading}
+      aria-busy={loading || props["aria-busy"]}
+    >
+      {asChild ? (
+        children
+      ) : (
+        <>
+          {iconOnly && loading ? (
+            <span className="inline-flex opacity-0">{children}</span>
+          ) : (
+            children
+          )}
+          {withLoadingSlot && (
+            <span
+              data-loading-slot
+              aria-hidden
+              className={cn(
+                "pointer-events-none absolute top-1/2 flex size-4 -translate-y-1/2 items-center justify-center",
+                iconOnly ? "left-1/2 -translate-x-1/2" : "left-4",
+                !loading && "opacity-0",
+              )}
+            >
+              <LoaderCircle
+                className={cn("size-4", loading && "animate-spin")}
+              />
+            </span>
+          )}
+        </>
+      )}
+    </Comp>
   );
 }
 

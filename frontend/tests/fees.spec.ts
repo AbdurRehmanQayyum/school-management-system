@@ -294,7 +294,7 @@ test.describe("Fees against the real backend", () => {
     ).toBeVisible();
     await expect(
       page.getByText("Partially paid", { exact: true }).last(),
-    ).toHaveClass(/orange/);
+    ).toHaveClass(/status-warning/);
     const request = page.waitForRequest(
       (req) =>
         req.url().includes("/api/backend/fees/bills?") &&
@@ -303,7 +303,7 @@ test.describe("Fees against the real backend", () => {
     await select(page, "Filter by status", "Unpaid");
     expect((await request).url()).toContain("month=9");
     await expect(page.getByText("Unpaid", { exact: true }).last()).toHaveClass(
-      /amber/,
+      /status-warning/,
     );
     await page.getByRole("button", { name: "Generate bills" }).click();
     const dialog = page.getByRole("dialog");

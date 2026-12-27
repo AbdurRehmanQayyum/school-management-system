@@ -196,6 +196,7 @@ export default function ExamsPage() {
                             toast.success("Exam started");
                           } catch {}
                         }}
+                        loading={write.isPending}
                       >
                         {exam.status === "DRAFT" ? "Start" : "Publish"}
                       </Button>

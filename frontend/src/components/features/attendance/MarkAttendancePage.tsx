@@ -1,4 +1,5 @@
 "use client";
+import { statusTone } from "@/components/shared/status";
 import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -198,6 +199,7 @@ function MarkEditor({
     );
   return (
     <form
+      className="attendance-editor @container"
       noValidate
       onSubmit={form.handleSubmit(() => {
         setAttempted(true);
@@ -262,11 +264,11 @@ function MarkEditor({
       <div
         role="table"
         aria-label="Daily attendance"
-        className="space-y-3 md:space-y-0 md:overflow-hidden md:rounded-xl md:border"
+        className="space-y-3 @[48rem]:space-y-0 @[48rem]:overflow-hidden @[48rem]:rounded-xl @[48rem]:border"
       >
         <div
           role="row"
-          className="hidden grid-cols-[56px_minmax(120px,1fr)_240px_minmax(160px,1fr)] gap-4 bg-slate-50 p-4 text-sm font-medium text-muted-foreground md:grid"
+          className="hidden grid-cols-[56px_minmax(120px,1fr)_240px_minmax(160px,1fr)] gap-4 bg-slate-50 p-4 text-sm font-medium text-muted-foreground @[48rem]:grid"
         >
           {["Roll", "Student", "Status", "Note"].map((title) => (
             <div role="columnheader" key={title}>
@@ -284,7 +286,7 @@ function MarkEditor({
             tabIndex={0}
             aria-label={`Attendance for ${student.name}`}
             data-testid={`mark-row-${student.studentId}`}
-            className={`grid grid-cols-[40px_1fr] gap-3 rounded-xl border bg-white p-4 outline-none focus-visible:ring-2 focus-visible:ring-primary md:grid-cols-[56px_minmax(120px,1fr)_240px_minmax(160px,1fr)] md:items-center md:gap-4 md:rounded-none md:border-0 md:border-t ${attempted && rows[index]?.status === null ? "ring-1 ring-inset ring-amber-400" : ""}`}
+            className={`grid grid-cols-[40px_1fr] gap-3 rounded-xl border bg-white p-4 outline-none focus-visible:ring-2 focus-visible:ring-primary @[48rem]:grid-cols-[56px_minmax(120px,1fr)_240px_minmax(160px,1fr)] @[48rem]:items-center @[48rem]:gap-4 @[48rem]:rounded-none @[48rem]:border-0 @[48rem]:border-t ${attempted && rows[index]?.status === null ? "ring-1 ring-inset ring-amber-400" : ""}`}
             onKeyDown={(event) => {
               if (
                 event.target instanceof HTMLElement &&
@@ -330,7 +332,7 @@ function MarkEditor({
                 </p>
               )}
             </div>
-            <div role="cell" className="col-span-2 md:col-span-1">
+            <div role="cell" className="col-span-2 @[48rem]:col-span-1">
               {allowed ? (
                 <div
                   role="group"
@@ -346,7 +348,7 @@ function MarkEditor({
                       title={`${statusInfo[status].label}${status === "LATE" ? " (T)" : ""}`}
                       disabled={pending}
                       onClick={() => setStatus(index, status)}
-                      className={`min-h-11 flex-1 rounded-lg border text-sm font-semibold transition-colors disabled:opacity-60 ${rows[index]?.status === status ? statusInfo[status].color + " ring-1 ring-current" : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"}`}
+                      className={`min-h-11 flex-1 rounded-lg border text-sm font-semibold transition-colors disabled:opacity-60 ${rows[index]?.status === status ? statusTone(status) + " ring-1 ring-current" : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"}`}
                     >
                       {statusInfo[status].short}
                     </button>
@@ -361,7 +363,7 @@ function MarkEditor({
                 </p>
               )}
             </div>
-            <div role="cell" className="col-span-2 md:col-span-1">
+            <div role="cell" className="col-span-2 @[48rem]:col-span-1">
               {allowed ? (
                 <Input
                   aria-label={`Note for ${student.name}`}
@@ -399,8 +401,8 @@ function MarkEditor({
               </p>
             )}
           </div>
-          <Button type="submit" disabled={pending}>
-            {pending ? "Saving…" : "Save attendance"}
+          <Button type="submit" disabled={pending} loading={pending}>
+            {"Save attendance"}
           </Button>
         </div>
       )}

@@ -1,6 +1,5 @@
 "use client";
 
-import { LoaderCircle } from "lucide-react";
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -45,9 +44,9 @@ export function ConfirmDialog({
           <Button
             variant={destructive ? "destructive" : "default"}
             disabled={pending}
+            loading={pending}
             onClick={onConfirm}
           >
-            {pending && <LoaderCircle className="size-4 animate-spin" />}
             {confirmLabel}
           </Button>
         </AlertDialogFooter>

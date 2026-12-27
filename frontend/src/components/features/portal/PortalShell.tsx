@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
 import { useQueryClient } from "@tanstack/react-query";
 import { BookOpen, LogOut } from "lucide-react";
+import { InstallButton } from "@/components/pwa/InstallApp";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
@@ -50,7 +51,9 @@ export function PortalShell({
               <BookOpen className="size-6" />
             </span>
             <div className="min-w-0">
-              <p className="truncate font-semibold">{schoolName}</p>
+              <p className="truncate font-semibold" title={schoolName}>
+                {schoolName}
+              </p>
               <p className="text-xs text-muted-foreground">
                 Home and school, connected.
               </p>
@@ -60,6 +63,7 @@ export function PortalShell({
             variant="ghost"
             className="min-h-11 shrink-0 gap-2 px-3"
             disabled={pending}
+            loading={pending}
             aria-label="Sign out of parent portal"
             onClick={async () => {
               setPending(true);
@@ -69,9 +73,7 @@ export function PortalShell({
             }}
           >
             <LogOut className="size-4" />
-            <span className="hidden sm:inline">
-              {pending ? "Signing out…" : "Sign out"}
-            </span>
+            <span className="hidden sm:inline">Sign out</span>
           </Button>
         </div>
         <div className="mx-auto max-w-6xl px-4 pb-4 sm:px-6">
@@ -100,7 +102,7 @@ export function PortalShell({
         </div>
         <nav
           aria-label="Parent portal"
-          className="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-4 pb-4 sm:px-6"
+          className="shell-tabs mx-auto flex max-w-6xl gap-2 overflow-x-auto px-4 pb-4 sm:px-6"
         >
           {links.map(([label, suffix]) => {
             const href = "/portal" + suffix,
@@ -125,7 +127,7 @@ export function PortalShell({
       </header>
       <main
         id="portal-content"
-        className="mx-auto max-w-6xl px-4 py-7 sm:px-6 sm:py-9"
+        className="workspace-content mx-auto max-w-6xl px-4 py-7 sm:px-6 sm:py-9"
       >
         {mustChangePassword && (
           <p
@@ -138,8 +140,11 @@ export function PortalShell({
         )}
         {children}
       </main>
-      <footer className="mx-auto max-w-6xl px-4 pb-7 text-xs leading-5 text-muted-foreground sm:px-6">
-        Questions about these records? Please contact your school office.
+      <footer className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 pb-7 text-xs leading-5 text-muted-foreground sm:px-6">
+        <span>
+          Questions about these records? Please contact your school office.
+        </span>
+        <InstallButton />
       </footer>
     </div>
   );

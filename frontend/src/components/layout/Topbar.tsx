@@ -14,7 +14,7 @@ export function Topbar({
   onMenu: () => void;
 }) {
   return (
-    <header className="sticky top-0 z-30 flex min-h-[88px] items-center justify-between gap-3 border-b bg-white/95 px-4 backdrop-blur-sm sm:px-8">
+    <header className="sticky top-0 z-30 flex min-h-[76px] items-center justify-between gap-3 border-b bg-white/95 px-4 backdrop-blur-sm sm:px-8">
       <div className="flex min-w-0 items-center gap-3">
         <Button
           variant="ghost"
@@ -27,7 +27,7 @@ export function Topbar({
         </Button>
         <CampusSwitcher />
       </div>
-      <div className="flex items-center gap-5">
+      <div className="flex items-center gap-3 sm:gap-5">
         <SessionBadge />
         <span className="hidden h-9 w-px bg-border sm:block" />
         <UserMenu username={username} />

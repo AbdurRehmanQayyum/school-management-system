@@ -17,11 +17,11 @@ export function PageHeader({
         {eyebrow && (
           <p className="mb-2 text-sm font-medium text-primary">{eyebrow}</p>
         )}
-        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+        <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">
           {title}
         </h1>
         {description && (
-          <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted-foreground">
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
             {description}
           </p>
         )}

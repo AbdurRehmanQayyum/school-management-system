@@ -1,4 +1,6 @@
 "use client";
+import { StatusBadge as SharedStatusBadge } from "@/components/shared/StatusBadge";
+
 import { useState } from "react";
 import { useSession } from "next-auth/react";
 import { Badge } from "@/components/ui/badge";
@@ -44,7 +46,9 @@ export function PortalReportCardsPage() {
                       <strong className="text-2xl">
                         {card.totals.percentage}%
                       </strong>
-                      <Badge variant="secondary">{card.totals.grade}</Badge>
+                      <SharedStatusBadge status={card.totals.grade}>
+                        {card.totals.grade}
+                      </SharedStatusBadge>
                       <span className="text-sm text-muted-foreground">
                         {ordinal(card.totals.position)} of{" "}
                         {card.totals.classSize}

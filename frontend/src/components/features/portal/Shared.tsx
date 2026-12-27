@@ -11,7 +11,9 @@ import { cn } from "@/lib/utils";
 export function PortalState<T>({
   query,
   children,
+  variant,
 }: {
+  variant?: "table" | "cards" | "compact";
   query: {
     data: T | undefined;
     isPending: boolean;
@@ -24,7 +26,8 @@ export function PortalState<T>({
     return (
       <ErrorState error={query.error} retry={() => void query.refetch()} />
     );
-  if (query.isPending || query.data === undefined) return <LoadingSkeleton />;
+  if (query.isPending || query.data === undefined)
+    return <LoadingSkeleton variant={variant} />;
   return <>{children(query.data)}</>;
 }
 export function PortalEmpty({
@@ -52,7 +55,7 @@ export function PortalHeading({
       <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-primary">
         Parent portal
       </p>
-      <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+      <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">
         {title}
       </h1>
       <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">

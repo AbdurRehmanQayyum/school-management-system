@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState, type ReactNode } from "react";
 import { useSession } from "next-auth/react";
+import { StatusBadge as SharedStatusBadge } from "@/components/shared/StatusBadge";
 import { Badge } from "@/components/ui/badge";
 import {
   Dialog,
@@ -32,16 +33,10 @@ export const statusLabels: Record<BillStatus, string> = {
   WAIVED: "Waived",
 };
 export function StatusBadge({ status }: { status: BillStatus }) {
-  const color = {
-    UNPAID: "border-amber-200 bg-amber-50 text-amber-800",
-    PARTIALLY_PAID: "border-orange-200 bg-orange-50 text-orange-800",
-    PAID: "border-emerald-200 bg-emerald-50 text-emerald-800",
-    WAIVED: "border-slate-200 bg-slate-100 text-slate-600",
-  };
   return (
-    <Badge variant="outline" className={color[status]}>
+    <SharedStatusBadge status={status}>
       {statusLabels[status]}
-    </Badge>
+    </SharedStatusBadge>
   );
 }
 export function FrequencyBadge({

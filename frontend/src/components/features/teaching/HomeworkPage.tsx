@@ -1,4 +1,6 @@
 "use client";
+import { StatusBadge as SharedStatusBadge } from "@/components/shared/StatusBadge";
+
 import { useState } from "react";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { Button } from "@/components/ui/button";
@@ -68,7 +70,9 @@ function HomeworkList({ assignments }: { assignments: Assignment[] }) {
                     <div className="flex flex-wrap justify-between gap-3">
                       <h2 className="text-lg font-semibold">{h.title}</h2>
                       {h.dueDate < todayUTC() && (
-                        <Badge variant="outline">Overdue</Badge>
+                        <SharedStatusBadge status={"OVERDUE"}>
+                          Overdue
+                        </SharedStatusBadge>
                       )}
                     </div>
                     <p className="whitespace-pre-wrap break-words text-sm leading-6">

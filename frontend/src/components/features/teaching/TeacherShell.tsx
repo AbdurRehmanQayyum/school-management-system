@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
+import { BookOpen } from "lucide-react";
+import { InstallButton } from "@/components/pwa/InstallApp";
 import { Button } from "@/components/ui/button";
 import { PortalState } from "@/components/features/portal/Shared";
 import { useTeacherMe } from "./data";
@@ -25,26 +27,42 @@ export function TeacherShell({
   const pathname = usePathname(),
     me = useTeacherMe();
   return (
-    <div className="min-h-dvh bg-slate-50">
+    <div className="min-h-dvh min-w-0 bg-background">
       <header className="border-b bg-card">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-5 sm:px-6">
-          <div>
-            <p className="text-sm text-muted-foreground">
-              {schoolName} · Teacher workspace
-            </p>
-            <div className="mt-1">
-              <PortalState query={me}>
-                {(data) => (
-                  <>
-                    <p className="text-xl font-semibold">{data.teacher.name}</p>
-                    {data.teacher.designation && (
-                      <p className="text-sm text-muted-foreground">
-                        {data.teacher.designation}
+          <div className="flex min-w-0 flex-1 items-center gap-3">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary text-white">
+              <BookOpen className="size-6" />
+            </span>
+            <div className="min-w-0">
+              <p
+                className="truncate text-sm text-muted-foreground"
+                title={schoolName}
+              >
+                {schoolName} · Teacher workspace
+              </p>
+              <div className="mt-1">
+                <PortalState query={me} variant="compact">
+                  {(data) => (
+                    <>
+                      <p
+                        className="truncate text-lg font-semibold"
+                        title={data.teacher.name}
+                      >
+                        {data.teacher.name}
                       </p>
-                    )}
-                  </>
-                )}
-              </PortalState>
+                      {data.teacher.designation && (
+                        <p
+                          className="truncate text-sm text-muted-foreground"
+                          title={data.teacher.designation}
+                        >
+                          {data.teacher.designation}
+                        </p>
+                      )}
+                    </>
+                  )}
+                </PortalState>
+              </div>
             </div>
           </div>
           <Button
@@ -56,7 +74,7 @@ export function TeacherShell({
         </div>
         <nav
           aria-label="Teacher navigation"
-          className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 pb-4 sm:px-6"
+          className="shell-tabs mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 pb-4 sm:px-6"
         >
           {links.map(([label, suffix]) => (
             <Link
@@ -79,7 +97,7 @@ export function TeacherShell({
       </header>
       <main
         id="teacher-content"
-        className="mx-auto max-w-7xl px-4 py-7 sm:px-6"
+        className="workspace-content mx-auto max-w-7xl px-4 py-7 sm:px-6"
       >
         {mustChangePassword && (
           <p
@@ -92,6 +110,10 @@ export function TeacherShell({
         )}
         {children}
       </main>
+      <footer className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 pb-7 text-xs text-muted-foreground sm:px-6">
+        <span>SchoolDesk · Teacher workspace</span>
+        <InstallButton />
+      </footer>
     </div>
   );
 }

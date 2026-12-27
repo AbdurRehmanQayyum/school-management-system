@@ -18,15 +18,18 @@ export function AppShell({
   campusId,
   username,
   schoolName,
+  schoolCode,
   children,
 }: {
   campuses: Campus[];
   campusId: string;
   username: string;
   schoolName: string;
+  schoolCode: string;
   children: ReactNode;
 }) {
   const [mobile, setMobile] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
   const pathname = usePathname();
   const section = pathname.split("/")[2] ?? "Overview";
   return (
@@ -34,14 +37,22 @@ export function AppShell({
       <div className="min-h-screen flex-1">
         <aside
           aria-label="School sidebar"
-          className="fixed inset-y-0 left-0 z-40 hidden w-64 lg:block"
+          className={
+            "fixed inset-y-0 left-0 z-40 hidden transition-[width] duration-150 lg:block " +
+            (collapsed ? "w-[88px]" : "w-72")
+          }
         >
-          <Sidebar schoolName={schoolName} />
+          <Sidebar
+            schoolName={schoolName}
+            schoolCode={schoolCode}
+            collapsed={collapsed}
+            onCollapse={() => setCollapsed((v) => !v)}
+          />
         </aside>
         <Sheet open={mobile} onOpenChange={setMobile}>
           <SheetContent
             side="left"
-            className="w-72 border-0 bg-[#142642] p-0 text-white [&>button]:text-white"
+            className="w-72 max-w-[90vw] border-0 bg-card p-0"
           >
             <SheetTitle className="sr-only">School navigation</SheetTitle>
             <SheetDescription className="sr-only">
@@ -49,16 +60,22 @@ export function AppShell({
             </SheetDescription>
             <Sidebar
               schoolName={schoolName}
+              schoolCode={schoolCode}
               onNavigate={() => setMobile(false)}
             />
           </SheetContent>
         </Sheet>
-        <div className="min-w-0 lg:ml-64">
+        <div
+          className={
+            "min-w-0 transition-[margin] duration-150 " +
+            (collapsed ? "lg:ml-[88px]" : "lg:ml-72")
+          }
+        >
           <Topbar username={username} onMenu={() => setMobile(true)} />
           <main
             key={campusId}
             id="main-content"
-            className="page-enter mx-auto max-w-[1500px] px-4 pb-12 pt-7 sm:px-8"
+            className="workspace-content mx-auto max-w-[1500px] px-4 pb-12 pt-7 sm:px-8"
           >
             <p className="mb-7 flex items-center gap-2 text-sm text-muted-foreground">
               <span>Workspace</span>

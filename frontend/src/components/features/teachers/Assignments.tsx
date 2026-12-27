@@ -187,8 +187,12 @@ function AssignmentEditor({
         >
           Add assignment
         </Button>
-        <Button type="submit" disabled={write.isPending}>
-          {write.isPending ? "Saving…" : "Save assignments"}
+        <Button
+          type="submit"
+          disabled={write.isPending}
+          loading={write.isPending}
+        >
+          {"Save assignments"}
         </Button>
       </div>
     </form>

@@ -32,7 +32,7 @@ function ClassCard({
           </Badge>
         ))}
       </div>
-      <PortalState query={query}>
+      <PortalState query={query} variant="compact">
         {(data) => (
           <p className="text-sm text-muted-foreground">{data.total} students</p>
         )}

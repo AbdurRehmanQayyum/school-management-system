@@ -456,7 +456,7 @@ test.describe("Examinations against the real backend", () => {
     await expect(rows.nth(1)).toContainText("1st");
     await expect(rows.nth(2)).toContainText("3rd");
     await expect(rows.nth(0).getByText("A+", { exact: true })).toHaveClass(
-      /emerald/,
+      /status-success/,
     );
     await expect(rows.nth(0)).toContainText("90.00%");
     await rows
